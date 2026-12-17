@@ -28,7 +28,12 @@ from endnote_mcp.search import (
     get_references_batch as _get_refs_batch,
     search_semantic as _search_semantic,
 )
-from endnote_mcp.citation import doi_url, format_bibtex, format_citation
+from endnote_mcp.citation import (
+    doi_url,
+    format_bibtex,
+    format_citation,
+    group_temporary_citations,
+)
 from endnote_mcp.pdf_indexer import find_pdf, read_pages
 
 logger = logging.getLogger(__name__)
@@ -276,9 +281,18 @@ def get_reference_details(rec_number: int) -> str:
 def get_citation(rec_number: int, style: str = "apa7") -> str:
     """Format a reference as a citation in a specific style.
 
+    Use style "endnote" when the user writes in Word with EndNote: it returns a
+    temporary citation such as {Smith, 2020 #42}, to put in the text exactly as
+    returned. EndNote turns it into a live citation and adds the reference to
+    the bibliography when the user runs Update Citations and Bibliography.
+    Variants: {Smith, 2020 #42@15-17} cites pages, {see \\Smith, 2020 #42} adds
+    a prefix, {, 2020 #42} leaves out the author, and {Smith, 2020 #42; Jones,
+    2019 #7} cites two records together.
+
     Args:
         rec_number: The EndNote record number.
-        style: Citation style — one of: apa7, harvard, vancouver, chicago, ieee.
+        style: Citation style — one of: apa7, harvard, vancouver, chicago, ieee,
+            or endnote (temporary citation for Word).
     """
     with _db() as conn:
         ref = _get_details(conn, rec_number)
@@ -431,11 +445,14 @@ def get_bibliography(
 ) -> str:
     """Generate a formatted bibliography for multiple references.
 
-    Produces a numbered reference list ready for use in a paper or report.
+    Produces a numbered reference list ready for use in a paper or report. With
+    style "endnote" it returns temporary citations for Word instead, one per
+    record and all in one group; EndNote then builds the bibliography itself.
 
     Args:
         rec_numbers: Comma-separated record numbers (e.g. "12,45,78,102").
-        style: Citation style — one of: apa7, harvard, vancouver, chicago, ieee.
+        style: Citation style — one of: apa7, harvard, vancouver, chicago, ieee,
+            or endnote (temporary citations for Word).
         sort: Sort order — "author" (alphabetical) or "year" (chronological).
     """
     try:
@@ -475,9 +492,17 @@ def get_bibliography(
     else:
         entries.sort(key=lambda e: (e["author_sort"], e["year"] or "0"))
 
-    lines = [f"Bibliography ({len(entries)} references, {style.upper()}):\n"]
-    for i, e in enumerate(entries, 1):
-        lines.append(f"  {i}. {e['citation']}")
+    if style.lower().strip() == "endnote":
+        citations = [e["citation"] for e in entries]
+        lines = [f"EndNote temporary citations ({len(entries)} references):\n"]
+        lines += [f"  {c}" for c in citations]
+        if len(citations) > 1:
+            lines.append(f"\nCited together: {group_temporary_citations(citations)}")
+        lines.append("\nEndNote builds the bibliography in Word from the citations in the text.")
+    else:
+        lines = [f"Bibliography ({len(entries)} references, {style.upper()}):\n"]
+        for i, e in enumerate(entries, 1):
+            lines.append(f"  {i}. {e['citation']}")
 
     if not_found:
         lines.append(f"\nNot found: {', '.join(str(n) for n in sorted(not_found))}")

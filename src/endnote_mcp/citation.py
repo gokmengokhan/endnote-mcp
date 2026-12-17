@@ -1,4 +1,5 @@
-"""Citation formatters for APA 7th, Harvard, Vancouver, Chicago, and IEEE."""
+"""Citation formatters for APA 7th, Harvard, Vancouver, Chicago, IEEE, and EndNote's
+own temporary citations."""
 
 from __future__ import annotations
 
@@ -8,7 +9,7 @@ import re
 from typing import Any
 
 
-STYLES = ("apa7", "harvard", "vancouver", "chicago", "ieee")
+STYLES = ("apa7", "harvard", "vancouver", "chicago", "ieee", "endnote")
 
 
 def format_citation(ref: dict, style: str = "apa7") -> str:
@@ -16,7 +17,8 @@ def format_citation(ref: dict, style: str = "apa7") -> str:
 
     Args:
         ref: Reference dict with authors (list), title, year, journal, etc.
-        style: One of 'apa7', 'harvard', 'vancouver', 'chicago', 'ieee'.
+        style: One of 'apa7', 'harvard', 'vancouver', 'chicago', 'ieee', or
+            'endnote' for a temporary citation that EndNote formats in Word.
     """
     style = style.lower().strip()
     if style not in STYLES:
@@ -29,6 +31,9 @@ def format_citation(ref: dict, style: str = "apa7") -> str:
             authors = json.loads(authors)
         except (json.JSONDecodeError, TypeError):
             authors = [authors] if authors else []
+
+    if style == "endnote":
+        return _temporary_citation(authors, ref.get("year") or "", ref["rec_number"])
 
     title = _bare_title(ref.get("title", ""))
     year = ref.get("year") or "n.d."
@@ -70,6 +75,31 @@ def format_citation(ref: dict, style: str = "apa7") -> str:
     # mark ("J. A.", "et al.", "n.d.", "Inc.", a title that asks a question)
     # takes no second full stop, even across closing italics; ellipses stay
     return re.sub(r"(?<!\.)([.?!])(\*?)\.(?!\.)", r"\1\2", citation)
+
+
+# ---------- EndNote temporary citations ----------
+
+def _temporary_citation(authors: list[str], year: str, rec_number: int) -> str:
+    """'{Smith, 2020 #42}', which Cite While You Write turns into a live citation.
+
+    Written the way EndNote writes its own (`unformatted record` in EndNote
+    2025): the first author's name up to the first comma, or the last word of a
+    name without one, and the year as entered. A missing part is left empty but
+    keeps its punctuation, because the comma marks what follows as the year.
+    """
+    first = next(iter(authors[0].strip().splitlines()), "") if authors else ""
+    if "," in first:
+        name = first.split(",")[0].strip()
+    else:
+        name = (first.split() or [""])[-1]
+    # EndNote reads ";" and "\" as separators unless "`" comes before them
+    name = re.sub(r"([;\\])", r"`\1", name)
+    return f"{{{name}, {year} #{rec_number}}}"
+
+
+def group_temporary_citations(citations: list[str]) -> str:
+    """Join temporary citations into one: '{Smith, 2020 #42; Jones, 2019 #7}'."""
+    return "{" + "; ".join(c[1:-1] for c in citations) + "}"
 
 
 # ---------- APA 7th Edition ----------

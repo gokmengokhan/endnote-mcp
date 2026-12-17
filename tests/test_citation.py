@@ -1,4 +1,4 @@
-"""Tests for citation formatting (APA7, Harvard, Vancouver, Chicago, IEEE, BibTeX)."""
+"""Tests for citation formatting (APA7, Harvard, Vancouver, Chicago, IEEE, EndNote, BibTeX)."""
 
 import json
 
@@ -8,6 +8,7 @@ from endnote_mcp.citation import (
     doi_url,
     format_citation,
     format_bibtex,
+    group_temporary_citations,
     _invert_author,
     _direct_order,
     _direct_order_initials,
@@ -43,6 +44,43 @@ def test_doi_field_variants(sample_ref, field):
 ])
 def test_field_without_a_doi_gets_no_doi_link(field):
     assert doi_url(field) == field
+
+
+# ---- format_citation: EndNote temporary citations ----
+
+# Expected values are what EndNote 2025 itself returned (`unformatted record`)
+# for records with these authors and years.
+@pytest.mark.parametrize("authors, year, expected", [
+    (["Finnsgård, Christian", "Kalantari, Joakim"], "2015", "{Finnsgård, 2015 #7}"),
+    (["van der Lugt, Larissa", "Dooms, Michaël"], "2013", "{van der Lugt, 2013 #7}"),
+    (["Christopher Cannon"], "2011", "{Cannon, 2011 #7}"),
+    (["BIMCO"], "2017", "{BIMCO, 2017 #7}"),
+    (["Wärtsilä Corporation,"], "2010", "{Wärtsilä Corporation, 2010 #7}"),
+    (["Becton,, Dickinson and Company"], "2011", "{Becton, 2011 #7}"),
+    (["Foster, Meadhbh, I.", "Keane, Mark, T."], "2015", "{Foster, 2015 #7}"),
+    (["Mark S. Reed; Anil Graves; Lindsay C. Stringer"], "2009", "{Stringer, 2009 #7}"),
+    (["Semanur Coskun\rAbdullah Akbas"], "2025", "{Coskun, 2025 #7}"),
+    (["Mark Edward Nero"], "06.07.2016", "{Nero, 06.07.2016 #7}"),
+    (["Ryan, Chris"], "", "{Ryan,  #7}"),
+    ([], "2012", "{, 2012 #7}"),
+])
+def test_endnote_temporary_citation(authors, year, expected):
+    ref = {"rec_number": 7, "authors": authors, "year": year, "title": "T"}
+    assert format_citation(ref, "endnote") == expected
+
+
+def test_endnote_escapes_separators():
+    """An unescaped ";" would split the citation in two (EndNote help: use "`")."""
+    ref = {"rec_number": 7, "authors": ["Smith; Jones, A."], "year": "2020"}
+    assert format_citation(ref, "endnote") == "{Smith`; Jones, 2020 #7}"
+
+
+def test_group_temporary_citations():
+    assert group_temporary_citations(["{Smith, 2020 #42}"]) == "{Smith, 2020 #42}"
+    assert (
+        group_temporary_citations(["{Smith, 2020 #42}", "{Jones, 2019 #7}"])
+        == "{Smith, 2020 #42; Jones, 2019 #7}"
+    )
 
 
 # ---- format_citation: APA 7th ----

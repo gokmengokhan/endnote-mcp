@@ -157,7 +157,7 @@ This uses the lightweight [all-MiniLM-L6-v2](https://huggingface.co/sentence-tra
 | `search_library` | Combined metadata + PDF search in one call |
 | `search_semantic` | Search by meaning using AI embeddings (requires `endnote-mcp[semantic]`) |
 | `get_reference_details` | Full metadata for a reference (abstract, keywords, DOI, etc.) |
-| `get_citation` | Format as APA 7th, Harvard, Vancouver, Chicago, or IEEE |
+| `get_citation` | Format as APA 7th, Harvard, Vancouver, Chicago, or IEEE, or as a [live EndNote citation for Word](#live-citations-in-word) |
 | `get_bibtex` | Export references as BibTeX entries for LaTeX |
 | `get_bibliography` | Generate a formatted bibliography for multiple references |
 | `find_related` | Find similar references (uses embeddings when available) |
@@ -251,6 +251,18 @@ Five built-in styles:
 Use `get_bibliography` to format multiple references at once, sorted by author or year.
 
 Reports, government documents and web pages are cited as online sources: with their URL (or DOI) and, where the style asks for it, the access date from EndNote.
+
+## Live Citations in Word
+
+If you write in Word with EndNote, ask Claude for EndNote citations: *"Draft this paragraph with EndNote temporary citations."* Claude then cites with `style="endnote"`, which gives EndNote's own placeholder instead of finished text:
+
+> Reframing can precede strategic change {Smith, 2020 #42; Jones, 2019 #7}.
+
+Paste the text into Word and, with your library open in EndNote, choose **Update Citations and Bibliography** on the EndNote tab. The placeholders become live citations in your document's style, and EndNote adds the bibliography.
+
+You can ask for page numbers (`{Smith, 2020 #42@15-17}`), a prefix (`{see \Smith, 2020 #42}`), or the year alone (`{, 2020 #42}`).
+
+The number after `#` is the record's number in your library. A co-author's library numbers the same reference differently, so convert the citations on your own computer before you share the document.
 
 ## BibTeX Export
 

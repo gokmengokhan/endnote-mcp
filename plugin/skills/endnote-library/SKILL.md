@@ -32,7 +32,14 @@ Terms match literally, so punctuation is safe; "quoted phrases", `AND`, `OR`, `N
 
 ## Workflows
 
-**Find and cite sources.** Search, then confirm the work with `get_reference_details` (abstract, DOI, whether its PDF is indexed). Format with `get_citation` for one record, `get_bibliography` for several (`sort` by `author` or `year`), or `get_bibtex` for LaTeX. Styles: `apa7`, `harvard`, `vancouver`, `chicago`, `ieee`.
+**Find and cite sources.** Search, then confirm the work with `get_reference_details` (abstract, DOI, whether its PDF is indexed). Format with `get_citation` for one record, `get_bibliography` for several (`sort` by `author` or `year`), or `get_bibtex` for LaTeX. Styles: `apa7`, `harvard`, `vancouver`, `chicago`, `ieee`, or `endnote` for Word (next).
+
+**Write text for Word with EndNote.** When the user will paste the text into Word and uses EndNote there, or asks for EndNote, live or temporary citations, use style `endnote`. It returns placeholders that EndNote converts, such as `{Smith, 2020 #42}`:
+
+- Put them in the text exactly as returned: never retype the name, year or number, and don't add a reference list, since EndNote builds it. `get_bibliography` returns the placeholders for several records in one call.
+- Cite records together inside one pair of braces: `{Smith, 2020 #42; Jones, 2019 #7}`.
+- Cite pages with `@` and the printed page number: `{Smith, 2020 #42@15-17}`. Add a prefix with `{see \Smith, 2020 #42}`. When the sentence already names the author, leave the name out but keep the comma: `{, 2020 #42}`.
+- Tell the user to paste into Word, open the library in EndNote, and choose Update Citations and Bibliography. The numbers fit only the user's own library, not a co-author's.
 
 **Check a quotation.** Search a distinctive 4–8 word fragment as a "quoted phrase" with `search_fulltext`. If nothing comes back, try a shorter fragment: PDF line breaks and hyphenation split words. Read the matching page with `read_pdf_section` and compare word for word. Report exact, differs (show both versions) or not found, with the printed page number.
 

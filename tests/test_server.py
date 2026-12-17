@@ -146,6 +146,25 @@ def library(server, sample_ref, tmp_path, monkeypatch):
     return sample_ref
 
 
+def test_endnote_temporary_citations(server, library, sample_book_ref):
+    conn = connect(server._config.db_path)
+    upsert_reference(conn, {
+        **sample_book_ref,
+        "authors": json.dumps(sample_book_ref["authors"]),
+        "keywords": json.dumps(sample_book_ref["keywords"]),
+    })
+    conn.commit()
+    conn.close()
+    book = sample_book_ref["rec_number"]
+
+    assert server.get_citation(42, "endnote") == "[ENDNOTE] {Smith, 2020 #42}"
+    out = server.get_bibliography(f"{book},42,999", "EndNote")
+    assert f"\n  {{Smith, 2020 #42}}\n  {{Stacey, 2011 #{book}}}\n" in out
+    assert f"Cited together: {{Smith, 2020 #42; Stacey, 2011 #{book}}}" in out
+    assert "Not found: 999" in out
+    assert "Cited together" not in server.get_bibliography("42", "endnote")
+
+
 def test_consecutive_calls_on_different_threads(server, library):
     """The idle-gap case: each call runs on a thread the previous one did not."""
     title = library["title"]
