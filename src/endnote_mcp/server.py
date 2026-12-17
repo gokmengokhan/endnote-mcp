@@ -28,7 +28,7 @@ from endnote_mcp.search import (
     get_references_batch as _get_refs_batch,
     search_semantic as _search_semantic,
 )
-from endnote_mcp.citation import format_citation, format_bibtex, STYLES
+from endnote_mcp.citation import doi_url, format_bibtex, format_citation
 from endnote_mcp.pdf_indexer import find_pdf, read_pages
 
 logger = logging.getLogger(__name__)
@@ -36,12 +36,7 @@ logger = logging.getLogger(__name__)
 
 def _doi_link(doi: str) -> str:
     """Format a DOI as a clickable link, or return empty string."""
-    if not doi:
-        return ""
-    doi = doi.strip()
-    if doi.startswith("http"):
-        return f"  DOI: {doi}"
-    return f"  DOI: https://doi.org/{doi}"
+    return f"  DOI: {doi_url(doi)}" if doi else ""
 
 mcp = _Server(
     "EndNote Library",

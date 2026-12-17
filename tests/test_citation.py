@@ -5,6 +5,7 @@ import json
 import pytest
 
 from endnote_mcp.citation import (
+    doi_url,
     format_citation,
     format_bibtex,
     _invert_author,
@@ -16,6 +17,32 @@ from endnote_mcp.citation import (
     _bibtex_entry_type,
     _bibtex_cite_key,
 )
+
+
+# ---- DOI fields as imports leave them ----
+
+@pytest.mark.parametrize("field", [
+    "10.1000/x(1)", " https://doi.org/10.1000/x(1) ", "http://dx.doi.org/10.1000/x(1)",
+    "doi:10.1000/x(1)", "DOI: 10.1000/x(1)", "Doi 10.1000/x(1)", "doi.org/10.1000/x(1)",
+    "https://doi.org/doi:10.1000/x(1)", "Artn 41\r10.1000/x(1)",
+])
+def test_doi_field_variants(sample_ref, field):
+    sample_ref["doi"] = field
+    assert doi_url(field) == "https://doi.org/10.1000/x(1)"
+    for style in ("apa7", "harvard", "chicago"):
+        cite = format_citation(sample_ref, style)
+        assert "https://doi.org/10.1000/x(1)" in cite
+        assert cite.lower().count("doi") == 1
+    assert "doi = {10.1000/x(1)}" in format_bibtex(sample_ref)
+    assert "doi: doi" not in format_citation(sample_ref, "ieee").lower()
+
+
+@pytest.mark.parametrize("field", [
+    "Manuscript submitted for publication",
+    "https://example.org/doi/10.1000/x/abstract",
+])
+def test_field_without_a_doi_gets_no_doi_link(field):
+    assert doi_url(field) == field
 
 
 # ---- format_citation: APA 7th ----

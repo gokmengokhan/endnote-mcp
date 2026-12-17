@@ -129,7 +129,7 @@ def _apa7(*, authors, title, year, journal, volume, issue, pages, doi, publisher
     # DOI, or for a report or web page without one, where it can be read;
     # an undated page may change, so APA adds when it was read
     if doi:
-        parts.append(_doi_url(doi))
+        parts.append(doi_url(doi))
     elif url and kind == "web" and year == "n.d." and access_date:
         parts.append(f"Retrieved {_format_date(access_date, 'apa7')}, from {url}")
     elif url and kind in _ONLINE:
@@ -209,7 +209,7 @@ def _harvard(*, authors, title, year, journal, volume, issue, pages, doi, publis
             parts.append(f"Available at: {url}{accessed}.")
 
     if doi:
-        parts.append(_doi_url(doi))
+        parts.append(doi_url(doi))
 
     return " ".join(parts)
 
@@ -272,7 +272,7 @@ def _vancouver(*, authors, title, year, journal, volume, issue, pages, doi, publ
         else:
             parts.append(f"{year}{cited}.")
         if online:
-            parts.append(f"Available from: {_doi_url(doi) if doi else url}")
+            parts.append(f"Available from: {doi_url(doi) if doi else url}")
 
     return " ".join(parts)
 
@@ -351,7 +351,7 @@ def _chicago(*, authors, title, year, journal, volume, issue, pages, doi, publis
             parts.append(f"{publisher}.")
 
     if doi:
-        parts.append(_doi_url(doi))
+        parts.append(doi_url(doi))
     elif url and kind in _ONLINE:
         # Chicago wants an access date only when the source has no date of its own
         if year == "n.d." and access_date:
@@ -390,7 +390,7 @@ def _ieee(*, authors, title, year, journal, volume, issue, pages, doi, publisher
             parts.append(f'"{_nest(title)}."')
         if publisher:
             parts.append(f"{publisher}.")
-        link = _doi_url(doi) if doi else url
+        link = doi_url(doi) if doi else url
         if link:
             accessed = f" (accessed {_format_date(access_date, 'ieee')})" if access_date else ""
             parts.append(f"{link}{accessed}.")
@@ -446,10 +446,10 @@ def _ieee(*, authors, title, year, journal, volume, issue, pages, doi, publisher
             parts.append(f"{year}.")
 
     if doi:
-        doi_clean = doi.strip()
-        if not doi_clean.startswith("http"):
-            doi_clean = f"doi: {doi_clean}"
-        parts.append(doi_clean)
+        if _bare_doi(doi) and not doi.strip().startswith("http"):
+            parts.append(f"doi: {_bare_doi(doi)}")
+        else:
+            parts.append(doi_url(doi))
 
     return " ".join(parts)
 
@@ -630,9 +630,23 @@ def _nest(title: str, outer: str = '"') -> str:
     return title
 
 
-def _doi_url(doi: str) -> str:
-    doi = doi.strip()
-    return doi if doi.startswith("http") else f"https://doi.org/{doi}"
+def _bare_doi(doi: str) -> str:
+    """The DOI in an EndNote DOI field, or "" if it holds something else.
+
+    Imports fill the field with "10.1000/x", "doi:10.1000/x", "Doi 10.1000/x",
+    "http://dx.doi.org/10.1000/x" and the like. Other sites' links are not
+    searched: what follows a DOI there ("/abstract") is not part of it.
+    """
+    if doi.strip().startswith("http") and "doi.org/" not in doi:
+        return ""
+    m = re.search(r"10\.\d{4,9}/\S+", doi)
+    return m.group() if m else ""
+
+
+def doi_url(doi: str) -> str:
+    """The DOI as a https://doi.org link; a field without a DOI comes back as entered."""
+    bare = _bare_doi(doi)
+    return f"https://doi.org/{bare}" if bare else doi.strip()
 
 
 def _party(name: str) -> str:
@@ -770,12 +784,7 @@ def format_bibtex(ref: dict) -> str:
     if place:
         fields.append(("address", place))
     if doi:
-        doi_clean = doi.strip()
-        if doi_clean.startswith("https://doi.org/"):
-            doi_clean = doi_clean[len("https://doi.org/"):]
-        elif doi_clean.startswith("http://doi.org/"):
-            doi_clean = doi_clean[len("http://doi.org/"):]
-        fields.append(("doi", doi_clean))
+        fields.append(("doi", _bare_doi(doi) or doi.strip()))
     if isbn:
         fields.append(("isbn", isbn))
     url = (ref.get("url") or "").strip()
