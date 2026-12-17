@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/endnote-mcp)](https://pypi.org/project/endnote-mcp/)
 [![Python](https://img.shields.io/pypi/pyversions/endnote-mcp)](https://pypi.org/project/endnote-mcp/)
 [![License](https://img.shields.io/pypi/l/endnote-mcp)](https://github.com/gokmengokhan/endnote-mcp/blob/main/LICENSE)
+[![gokmengokhan/endnote-mcp MCP server](https://glama.ai/mcp/servers/gokmengokhan/endnote-mcp/badges/score.svg)](https://glama.ai/mcp/servers/gokmengokhan/endnote-mcp)
 
 <!-- mcp-name: io.github.gokmengokhan/endnote-mcp -->
 
