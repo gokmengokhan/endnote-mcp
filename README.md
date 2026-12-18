@@ -1,85 +1,214 @@
+<!-- mcp-name: io.github.gokmengokhan/endnote-mcp -->
 # EndNote MCP
+
+**A reading room for your EndNote library.** Claude takes a seat. Your books stay on the shelf. [Install it.](#register-how-to-install)
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/pictures/room-plan-dark-m.svg">
+  <source media="(max-width: 600px)" srcset="docs/pictures/room-plan-light-m.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/room-plan-dark.svg">
+  <img src="docs/pictures/room-plan-light.svg" width="100%" alt="A floor plan of two joined rooms. The left room, with solid walls, is your computer: shelves for your EndNote library and PDFs, an index, and a desk called EndNote MCP. The right room is round: your chat with Claude, with a seat for you and a seat for Claude. One counter joins the rooms. A numbered line runs from you to Claude, across the counter, to the index and one shelf, and back across the counter to Claude. The line changes colour where it crosses.">
+</picture>
+
+1. **You ask** Claude a question.
+2. **Claude asks the desk.** The desk is EndNote MCP. It runs on your computer.
+3. **The desk searches the index** it made from your library.
+4. **It opens the PDF** and finds the passage.
+5. **Only the results and that passage cross the counter.** Claude gives the record number and the page.
+
+The line changes colour where it leaves your computer.
 
 [![Tests](https://github.com/gokmengokhan/endnote-mcp/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/gokmengokhan/endnote-mcp/actions/workflows/test.yml)
 [![PyPI](https://img.shields.io/pypi/v/endnote-mcp)](https://pypi.org/project/endnote-mcp/)
-[![Python](https://img.shields.io/pypi/pyversions/endnote-mcp)](https://pypi.org/project/endnote-mcp/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18617546-1f6feb)](https://doi.org/10.5281/zenodo.18617546)
 [![License](https://img.shields.io/pypi/l/endnote-mcp)](https://github.com/gokmengokhan/endnote-mcp/blob/main/LICENSE)
-[![gokmengokhan/endnote-mcp MCP server](https://glama.ai/mcp/servers/gokmengokhan/endnote-mcp/badges/score.svg)](https://glama.ai/mcp/servers/gokmengokhan/endnote-mcp)
 
-<!-- mcp-name: io.github.gokmengokhan/endnote-mcp -->
+## Rules of the room
 
-Connect your EndNote library to Claude and other AI assistants. Search your references, read the PDFs, format citations, and write text whose citations turn live in Word.
+Archives ask readers to keep rules like these.[^rules] Here, each rule is something the software does, or tells Claude to do.
 
-![You ask Claude for a sentence citing your library. Claude replies with EndNote temporary citations such as {Walters, 2023 #12}, and in Word EndNote turns them into formatted citations with a reference list.](https://raw.githubusercontent.com/gokmengokhan/endnote-mcp/main/docs/images/word-citations.png)
+| Rule | What it means here |
+|---|---|
+| **Pencils only** | The desk reads your library and does not change it. One extra tool can add a reference, on macOS only. It is off until you switch it on.[^readonly] |
+| **Ask by number** | Every result carries its EndNote record number, so you can find the book again.[^number] |
+| **One box at a time** | Claude can read up to 30 pages per request, never the whole shelf at once.[^pages] |
+| **Books stay in the building** | Your library, PDFs and index stay on your computer. Search results and the passages Claude reads go into your chat.[^local] |
+| **Note the printed page** | Page 6 of a PDF can be printed page 82. Claude is told to use the number printed on the page.[^printed] |
+| **If it is not on the shelf, we say so** | When nothing matches, the desk answers "No references found". Claude is told never to cite from memory.[^empty] |
 
-**Install:** [Claude Desktop, no terminal needed](#install-desktop-bundle--recommended) · [Terminal](#install-cli--from-pypi) · [Claude Code](#claude-code-plugin-and-agent-skill) · [Other AI apps](#other-ai-apps)
+These rules lower the risk of invented references. They do not remove it: Claude can still misread a page, or break a rule it was given. So two more rules are yours.
 
-## What It Does
+- **Read the page before you cite it.**
+- **Ask a librarian** if your PDFs came through a library. Some databases limit what you may do with them in AI tools.
 
-Once set up, you can ask Claude things like:
+## What happens to the text that crosses
 
-- *"Draft this paragraph with EndNote citations for Word"* ([how it works](#live-citations-in-word))
-- *"Search my library for social capital and Bourdieu"*
-- *"Find papers about how organisations deal with uncertainty"* (semantic search)
-- *"Find references related to paper #3844"*
-- *"Give me the APA citation for reference #1234"*
-- *"Generate a bibliography for references 12, 45, 78, 102"*
-- *"Export references 12, 45, 78 as BibTeX"*
-- *"Read pages 5-7 from that Smith et al. paper"*
+It becomes part of your chat with Claude, and Anthropic handles it. Its [policy for personal plans](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) says that raw content from MCP tools like this one is not used to improve its models, unless you copy it into the chat yourself. The rest of the chat follows your privacy settings. Work and university plans have their own terms. Checked on 17 December 2026.
 
-The index is built and searched on your own computer. What Claude looks up, such as search results or pages of a PDF, becomes part of your conversation, like anything you type there. See [Privacy](https://github.com/gokmengokhan/endnote-mcp/blob/main/PRIVACY.md).
+If you use another AI app, its own terms apply. The [privacy page](PRIVACY.md) lists what the tool keeps on your computer and when it goes online.
 
-## How It Works
+## Try the desk
 
-```
-EndNote Library → XML Export → endnote-mcp index → SQLite Database (FTS5 + Embeddings)
-                                                          ↕
-                          Claude or another AI app ← MCP Server (12 tools)
-```
+Pick a question. Tool results on this page are real, shortened to fit. They come from the author's own library, on 17 December 2026.
 
-Your references and PDF text are indexed into a local SQLite database with full-text search. Optionally, AI embeddings enable semantic search — finding papers by meaning, not just keywords. When semantic dependencies are installed, new references are automatically embedded during indexing. Claude connects through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
+<details>
+<summary><b>"What did Knight mean by uncertainty? Quote him, with the page."</b></summary>
 
-## Requirements
+The desk looks for the words.
 
-- **EndNote 20+** (any edition)
-- **Claude Desktop**, or [another app that runs local MCP servers](#other-ai-apps)
+```text
+search_fulltext  "radically distinct from the familiar notion"
 
-The bundle installer below has no other prerequisites — Claude Desktop manages Python and dependencies. The CLI install path additionally needs Python 3.10+ and uv (or pip).
-
-## Install (Desktop Bundle — Recommended)
-
-The fastest install for non-engineers. No Python or terminal required.
-
-1. **Export your library from EndNote.** File → Export → choose **XML** format → save somewhere like Desktop.
-2. **Download** `endnote-mcp.mcpb` from the [latest release](https://github.com/gokmengokhan/endnote-mcp/releases).
-3. **Double-click the `.mcpb` file** (or in Claude Desktop: Settings → Extensions → Install Extension…).
-4. In the install dialog, point Claude Desktop at:
-   - Your **EndNote XML** file (from step 1)
-   - Your **PDF Attachments Folder** — usually `<library>.Data/PDF/` next to your `.enl` file, or `PDF/` inside an `.enlp` package.
-5. Click Install. Claude Desktop will start indexing your library automatically — metadata is searchable within seconds, PDF text and semantic embeddings finish in the background.
-
-That's it. Try asking Claude *"Search my library for grounded theory"*.
-
-The bundle keeps its own configuration (`config-mcpb.yaml`), so installing it will not disturb an existing CLI setup. Both default to the same database, so if you already indexed with the CLI the bundle reuses that index rather than building a second copy.
-
-### Building the bundle yourself
-
-Maintainers (or anyone working from source) can build it with:
-
-```bash
-bash scripts/build_mcpb.sh
-# → dist/endnote-mcp.mcpb
+Found 1 match(es) across 1 reference(s):
+  [1252] Derbyshire, James (2017). Potential surprise theory as a
+         theoretical foundation for scenario planning
+      page 6
 ```
 
-The build is a single cross-platform `.mcpb` file (~36 KB). Dependencies resolve at install time via the `uv` runtime bundled with Claude Desktop.
+What would you do next?
 
-> The format was called DXT and used the `.dxt` extension until it was renamed upstream to MCPB (MCP Bundles). See [modelcontextprotocol/mcpb](https://github.com/modelcontextprotocol/mcpb).
+- <details><summary>Cite Knight, 1921, p. 19.</summary>
 
-## Install (CLI / from PyPI)
+  Not yet. You have read Derbyshire, not Knight. Your copy of Knight, record 2606, is a scan: 36 of its 388 pages have text, so the desk could not check the original.
+
+  </details>
+- <details><summary>Cite it second hand.</summary>
+
+  Fine, and honest: *(Knight, 1921, p. 19, as cited in Derbyshire, 2017, p. 82)*. PDF page 6 is printed page 82.
+
+  </details>
+- <details><summary>Open the book.</summary>
+
+  Best. Page 19 of the 1921 edition has the sentence. Now you can cite Knight directly, because you have read him.
+
+  </details>
+
+</details>
+
+<details>
+<summary><b>"Cite record 1562."</b></summary>
+
+The desk gives you this.
+
+> Griffin, P. M. A., & Grote, P. G. (n.d.). WHEN IS MORE UNCERTAINTY BETTER? A MODEL OF UNCERTAINTY REGULATION AND EFFECTIVENESS. *Academy of Management Review*, *0*(ja), null. https://doi.org/10.5465/amr.2018.0271
+
+What went wrong?
+
+- <details><summary>Claude made it up.</summary>
+
+  No. The desk copied the record as it stands. The record has no year, and "Professor" was typed into the names.
+
+  </details>
+- <details><summary>The record is wrong.</summary>
+
+  Yes. A wrong record gives a wrong citation. The same article is in the library a second time, as record 3606, and that one is right:
+
+  > Griffin, M. A., & Grote, G. (2020). When Is More Uncertainty Better? A Model of Uncertainty Regulation and Effectiveness. *Academy of Management Review*, *45*(4), 745–765. https://doi.org/10.5465/amr.2018.0271
+
+  Fix or merge the record in EndNote, then export again.
+
+  </details>
+
+</details>
+
+<details>
+<summary><b>"What do I have on crew fatigue and hydrogen?"</b></summary>
+
+```text
+search_references  crew fatigue hydrogen
+
+No references found for: crew fatigue hydrogen
+```
+
+Does that mean nothing has been written about it?
+
+- <details><summary>Yes.</summary>
+
+  No. It means your shelf has nothing. The library can only speak for itself.
+
+  </details>
+- <details><summary>No. My shelf has a gap.</summary>
+
+  Right. Search the databases your library gives you, add what you find to EndNote, and come back.
+
+  </details>
+
+</details>
+
+## Register: how to install
+
+You need EndNote 20 or later and the Claude Desktop app. You do not need Python or a terminal.
+
+1. **Export your library.** In EndNote, choose File > Export, pick the **XML** format and save the file.
+2. **Download** [`endnote-mcp.mcpb`](https://github.com/gokmengokhan/endnote-mcp/releases/latest/download/endnote-mcp.mcpb), the newest version.
+3. **Open that file.** Claude Desktop asks for two things: your XML file and your PDF folder.
+4. **Ask Claude:** *"Search my library for grounded theory."*
+
+The PDF folder is usually `<your library>.Data/PDF/`, next to your `.enl` file. In an `.enlp` library it is the `PDF/` folder inside.
+
+Prefer the terminal, or use Claude Code or another AI app? See [the full reference](#everything-on-the-desk-full-reference) below.
+
+## Why have a desk at all?
+
+AI tools can invent references. In a 2026 test, 26 language models were asked to supply a missing reference for 69 passages. The best of them got every field right in 54.6% of its answers.[^study] You already have a library you trust. The desk lets Claude use it.
+
+## For librarians
+
+There is a [one-page desk sheet](docs/for-libraries.md). It says what the tool installs, reads, writes and sends, and how to try it on one machine. Some databases limit what readers may do with their PDFs in AI tools, so the sheet asks you to check your licences first.
+
+## Keeping the lights on: sponsors
+
+EndNote MCP is free and has no funder. Some libraries run adopt-a-book schemes, where a gift helps to look after a book.[^adopt] You can do the same here with one part of the tool.
+
+| Adopt | What your money keeps working | Kept by |
+|---|---|---|
+| APA 7th | Names, dates, chapters and reports as the manual asks | *open* |
+| Harvard | The same, for a style with many local versions | *open* |
+| Chicago, IEEE, Vancouver | Author lists, page ranges and sources | *open* |
+| Live citations in Word | The link between Claude's text and EndNote's bibliography | *open* |
+| Windows | Testing every release on Windows | *open* |
+
+Sponsors pay for maintenance. They do not buy your data, a say in what the tool returns, or features that others cannot have.
+
+<!-- When your GitHub Sponsors page is live, remove this comment and the one below.
+[**Become a sponsor**](https://github.com/sponsors/gokmengokhan)
+-->
+
+## Cite the room
+
+> Gokmen, G. (2026). *EndNote MCP: Connecting EndNote Reference Libraries to Claude AI* (Version 1.6.0) [Computer software]. https://doi.org/10.5281/zenodo.18617546
+
+Corrections that may affect citations you have already made are listed in [CORRECTIONS.md](CORRECTIONS.md).
+
+## Everything on the desk: full reference
+
+<details>
+<summary><b>All tools</b></summary>
+
+| Tool | Description |
+|------|-------------|
+| `search_references` | Search by author, title, year, keywords, abstract (BM25 ranked, with DOI links) |
+| `search_fulltext` | Search inside PDF content — find concepts, quotes, methods |
+| `search_library` | Combined metadata + PDF search in one call |
+| `search_semantic` | Search by meaning using AI embeddings (requires `endnote-mcp[semantic]`) |
+| `get_reference_details` | Full metadata for a reference (abstract, keywords, DOI, etc.) |
+| `get_citation` | Format as APA 7th, Harvard, Vancouver, Chicago, or IEEE, or as a live EndNote citation for Word |
+| `get_bibtex` | Export references as BibTeX entries for LaTeX |
+| `get_bibliography` | Generate a formatted bibliography for multiple references |
+| `find_related` | Find similar references (uses embeddings when available) |
+| `read_pdf_section` | Read specific pages from a PDF attachment |
+| `list_references_by_topic` | Broad topic-based listing |
+| `rebuild_index` | Re-index after updating your EndNote library |
+| `add_reference` | Add a new reference to your EndNote library (macOS only, off until you switch it on) |
+
+</details>
+
+<details>
+<summary><b>Install from the terminal (PyPI)</b></summary>
 
 Prefer the terminal? This path gives you the `endnote-mcp` CLI for indexing and embedding.
 
-### 1. Install
+#### 1. Install
 
 ```bash
 # With uv (recommended)
@@ -89,11 +218,11 @@ uv tool install endnote-mcp
 pip install endnote-mcp
 ```
 
-### 2. Export your library from EndNote
+#### 2. Export your library from EndNote
 
 In EndNote: **File → Export** → choose **XML** format → save to a convenient location (e.g., Desktop).
 
-### 3. Run the setup wizard
+#### 3. Run the setup wizard
 
 ```bash
 endnote-mcp setup
@@ -105,11 +234,14 @@ The wizard will:
 - Index your library
 - Configure Claude Desktop automatically
 
-### 4. Restart Claude Desktop
+#### 4. Restart Claude Desktop
 
 Quit and reopen Claude Desktop. You'll see "EndNote Library" in your MCP connectors.
 
-## Claude Code Plugin and Agent Skill
+</details>
+
+<details>
+<summary><b>Claude Code plugin and agent skill</b></summary>
 
 The repo includes a skill, [`endnote-library`](plugin/skills/endnote-library/SKILL.md), that teaches an agent how to work with your library: cite only records the tools return, take page numbers from the printed page rather than the PDF position, check quotations word for word, and verify a draft's references one by one.
 
@@ -125,11 +257,14 @@ On Claude Code before 2.1.275, run `/plugin marketplace add gokmengokhan/endnote
 
 **Other agents.** Agents that read Agent Skills (`SKILL.md` folders) can use the same skill: copy `plugin/skills/endnote-library/` into the agent's skills directory.
 
-## Other AI Apps
+</details>
+
+<details>
+<summary><b>Other AI apps</b></summary>
 
 endnote-mcp is a standard MCP server, so any app that can start a local (stdio) MCP server should be able to use it. It is tested with Claude Desktop and Claude Code; tell us in [an issue](https://github.com/gokmengokhan/endnote-mcp/issues) how it goes elsewhere.
 
-[Install the CLI](#install-cli--from-pypi) and run `endnote-mcp setup`, then add the server to the app's MCP settings. Most apps use this form:
+Install the CLI (see *Install from the terminal* above) and run `endnote-mcp setup`, then add the server to the app's MCP settings. Most apps use this form:
 
 ```json
 {
@@ -144,7 +279,10 @@ endnote-mcp is a standard MCP server, so any app that can start a local (stdio) 
 
 If the app can't find the command, give its full path, which `which endnote-mcp` prints (`where endnote-mcp` on Windows). Apps that run only in a browser can't reach a server on your computer.
 
-## Semantic Search (Optional)
+</details>
+
+<details>
+<summary><b>Search by meaning (optional)</b></summary>
 
 Enable meaning-based search that finds references even when they use different terminology than your query. For example, searching *"how companies prepare for uncertain futures"* finds papers on scenario planning and strategic foresight.
 
@@ -156,9 +294,12 @@ pip install endnote-mcp[semantic]
 endnote-mcp embed
 ```
 
-This uses the lightweight [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model locally — no API keys needed, everything stays on your machine.
+This uses the lightweight [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model locally — no API keys needed, and no text leaves your machine for this step.
 
-## Commands
+</details>
+
+<details>
+<summary><b>Commands</b></summary>
 
 | Command | What It Does |
 |---------|-------------|
@@ -173,25 +314,10 @@ This uses the lightweight [all-MiniLM-L6-v2](https://huggingface.co/sentence-tra
 | `endnote-mcp install` | Add to Claude Desktop config |
 | `endnote-mcp serve` | Start MCP server (used by Claude Desktop automatically) |
 
-## Tools Available to Claude
+</details>
 
-| Tool | Description |
-|------|-------------|
-| `search_references` | Search by author, title, year, keywords, abstract (BM25 ranked, with DOI links) |
-| `search_fulltext` | Search inside PDF content — find concepts, quotes, methods |
-| `search_library` | Combined metadata + PDF search in one call |
-| `search_semantic` | Search by meaning using AI embeddings (requires `endnote-mcp[semantic]`) |
-| `get_reference_details` | Full metadata for a reference (abstract, keywords, DOI, etc.) |
-| `get_citation` | Format as APA 7th, Harvard, Vancouver, Chicago, or IEEE, or as a [live EndNote citation for Word](#live-citations-in-word) |
-| `get_bibtex` | Export references as BibTeX entries for LaTeX |
-| `get_bibliography` | Generate a formatted bibliography for multiple references |
-| `find_related` | Find similar references (uses embeddings when available) |
-| `read_pdf_section` | Read specific pages from a PDF attachment |
-| `list_references_by_topic` | Broad topic-based listing |
-| `rebuild_index` | Re-index after updating your EndNote library |
-| `add_reference` | Add a new reference to your EndNote library (macOS, opt-in; [see below](#letting-claude-add-references-macos-opt-in)) |
-
-## Adding New References
+<details>
+<summary><b>After you add references to EndNote</b></summary>
 
 When you add new references to your EndNote library:
 
@@ -202,7 +328,10 @@ When you add new references to your EndNote library:
 
 Indexing is **incremental** — it only processes new references and PDFs, not the entire library again. If semantic search is installed, new references are automatically embedded.
 
-## Letting Claude Add References (macOS, opt-in)
+</details>
+
+<details>
+<summary><b>Let Claude add references (macOS, off by default)</b></summary>
 
 Switch this on and Claude can put a source it has found, say a government report, straight into EndNote: *"Add that report to my EndNote library."* Claude fills in only what the source states, and the tool:
 
@@ -224,18 +353,48 @@ To review what Claude adds, create a Smart Group in EndNote with **Label contain
 
 This is the only tool that writes to your library, which is why it is off by default. It needs macOS, because it drives the EndNote app through AppleScript (tested with EndNote 2025), and it is not part of the Desktop bundle. The library is the one `pdf_dir` sits in; set `endnote_library` if that can't be worked out. An attached PDF's text becomes searchable after the next `endnote-mcp index`.
 
-## Performance
+</details>
 
-| Operation | Time (4,000 references) |
-|-----------|------------------------|
-| Metadata indexing | ~1 second |
-| PDF extraction (first time) | ~1 min per 100 PDFs |
-| PDF extraction (incremental) | Only new PDFs |
-| Embedding generation | ~3 minutes |
-| Keyword search | < 50 ms |
-| Semantic search | < 200 ms |
+<details>
+<summary><b>Citation styles, BibTeX and live citations in Word</b></summary>
 
-## Configuration
+Five built-in styles:
+
+- **APA 7th** — `get_citation(rec_number=42, style="apa7")`
+- **Harvard** — `style="harvard"`
+- **Vancouver** — `style="vancouver"`
+- **Chicago** (Author-Date, 17th ed.) — `style="chicago"`
+- **IEEE** — `style="ieee"`
+
+Use `get_bibliography` to format multiple references at once, sorted by author or year.
+
+Reports, government documents and web pages are cited as online sources: with their URL (or DOI) and, where the style asks for it, the access date from EndNote.
+
+#### Live citations in Word
+
+If you write in Word with EndNote, ask Claude for EndNote citations: *"Draft this paragraph with EndNote temporary citations."* Claude then cites with `style="endnote"`, which gives EndNote's own placeholder instead of finished text:
+
+> Reframing can precede strategic change {Smith, 2020 #42; Jones, 2019 #7}.
+
+Paste the text into Word and, with your library open in EndNote, choose **Update Citations and Bibliography** on the EndNote tab. The placeholders become live citations in your document's style, and EndNote adds the bibliography.
+
+You can ask for page numbers (`{Smith, 2020 #42@15-17}`), a prefix (`{see \Smith, 2020 #42}`), or the year alone (`{, 2020 #42}`).
+
+The number after `#` is the record's number in your library. A co-author's library numbers the same reference differently, so convert the citations on your own computer before you share the document.
+
+#### BibTeX
+
+Export references as BibTeX entries for use in LaTeX:
+
+- Ask Claude: *"Export references 42 and 100 as BibTeX"*
+- Or use the `get_bibtex` tool directly with comma-separated record numbers
+
+Generates complete entries with proper entry types (`@article`, `@book`, `@inproceedings`, etc.), cite keys, and all available fields.
+
+</details>
+
+<details>
+<summary><b>Configuration</b></summary>
 
 Config is stored at:
 - **macOS**: `~/Library/Application Support/endnote-mcp/config.yaml`
@@ -252,7 +411,7 @@ add_references: false            # let Claude add references to EndNote (macOS)
 endnote_library: /path/to/your/Library.enlp  # optional; inferred from pdf_dir
 ```
 
-### Notes fields
+#### Notes fields
 
 EndNote's **Research Notes** — where you keep your own summaries and judgments —
 is indexed and searched by default, ranked just below keywords and above the
@@ -263,42 +422,24 @@ reference managers use it as a dumping ground on import: author affiliations,
 email addresses, thesaurus terms. Set `search_notes: true` to include it. The
 setting takes effect immediately — no re-index needed.
 
-## Citation Styles
+</details>
 
-Five built-in styles:
+<details>
+<summary><b>Speed</b></summary>
 
-- **APA 7th** — `get_citation(rec_number=42, style="apa7")`
-- **Harvard** — `style="harvard"`
-- **Vancouver** — `style="vancouver"`
-- **Chicago** (Author-Date, 17th ed.) — `style="chicago"`
-- **IEEE** — `style="ieee"`
+| Operation | Time (4,000 references) |
+|-----------|------------------------|
+| Metadata indexing | ~1 second |
+| PDF extraction (first time) | ~1 min per 100 PDFs |
+| PDF extraction (incremental) | Only new PDFs |
+| Embedding generation | ~3 minutes |
+| Keyword search | < 50 ms |
+| Semantic search | < 200 ms |
 
-Use `get_bibliography` to format multiple references at once, sorted by author or year.
+</details>
 
-Reports, government documents and web pages are cited as online sources: with their URL (or DOI) and, where the style asks for it, the access date from EndNote.
-
-## Live Citations in Word
-
-If you write in Word with EndNote, ask Claude for EndNote citations: *"Draft this paragraph with EndNote temporary citations."* Claude then cites with `style="endnote"`, which gives EndNote's own placeholder instead of finished text:
-
-> Reframing can precede strategic change {Smith, 2020 #42; Jones, 2019 #7}.
-
-Paste the text into Word and, with your library open in EndNote, choose **Update Citations and Bibliography** on the EndNote tab. The placeholders become live citations in your document's style, and EndNote adds the bibliography.
-
-You can ask for page numbers (`{Smith, 2020 #42@15-17}`), a prefix (`{see \Smith, 2020 #42}`), or the year alone (`{, 2020 #42}`).
-
-The number after `#` is the record's number in your library. A co-author's library numbers the same reference differently, so convert the citations on your own computer before you share the document.
-
-## BibTeX Export
-
-Export references as BibTeX entries for use in LaTeX:
-
-- Ask Claude: *"Export references 42 and 100 as BibTeX"*
-- Or use the `get_bibtex` tool directly with comma-separated record numbers
-
-Generates complete entries with proper entry types (`@article`, `@book`, `@inproceedings`, etc.), cite keys, and all available fields.
-
-## Troubleshooting
+<details>
+<summary><b>Troubleshooting</b></summary>
 
 **"No configuration found"** — Run `endnote-mcp setup`
 
@@ -314,7 +455,25 @@ Generates complete entries with proper entry types (`@article`, `@book`, `@inpro
 
 **Client reports the server "failed to connect" / `CONNECTION_CLOSED`** — The client hides the underlying error. Run `echo '' | endnote-mcp serve` to see the real traceback (the JSON decode error it prints afterwards is just the empty input, not a fault).
 
-## Releasing
+</details>
+
+<details>
+<summary><b>For maintainers: build and release</b></summary>
+
+#### Build the desktop bundle
+
+Maintainers (or anyone working from source) can build it with:
+
+```bash
+bash scripts/build_mcpb.sh
+# → dist/endnote-mcp.mcpb
+```
+
+The build is a single cross-platform `.mcpb` file (~36 KB). Dependencies resolve at install time via the `uv` runtime bundled with Claude Desktop.
+
+> The format was called DXT and used the `.dxt` extension until it was renamed upstream to MCPB (MCP Bundles). See [modelcontextprotocol/mcpb](https://github.com/modelcontextprotocol/mcpb).
+
+#### Release
 
 Publishing runs on a tag push via [`.github/workflows/release.yml`](.github/workflows/release.yml), which uploads to PyPI and the MCP Registry using OIDC — no API tokens are stored in the repository.
 
@@ -330,16 +489,16 @@ git commit -am "Bump version to 1.4.12"
 git tag v1.4.12 && git push origin main --tags
 ```
 
-## Citing This Software
+</details>
 
-If you use this tool in your research, please cite it:
+<sub>EndNote MCP is an independent open-source project by [Gokhan Gokmen](https://orcid.org/0000-0001-8883-1770). It is not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude. Free to use, change and share under the [AGPL-3.0 licence](LICENSE).</sub>
 
-> Gokmen, G. (2026). *EndNote MCP: Connecting EndNote Reference Libraries to Claude AI* (Version 1.6.0) [Computer software]. https://doi.org/10.5281/zenodo.18617546
-
-Or use the "Cite this repository" button on GitHub for BibTeX/APA formats.
-
-## License
-
-AGPL-3.0 — free to use, modify, and distribute. See [LICENSE](LICENSE) for details.
-
-This is an independent project, not affiliated with or endorsed by Clarivate, the maker of EndNote.
+[^study]: Topaz, M., Zhang, Z., Roguin, N., Gupta, P., Li, Z., & Peltonen, L.-M. (2026). *Biomedical reference generation remains unreliable across 26 large language models* [Preprint]. arXiv. https://arxiv.org/abs/2609.14988
+[^rules]: For example, The National Archives (UK). *Visitor regulations*. https://www.nationalarchives.gov.uk/visit/plan-your-visit/visitor-regulations/
+[^adopt]: For example, Smithsonian Libraries and Archives. *Adopt-a-Book*. https://library.si.edu/donate/adopt-a-book
+[^readonly]: [`server.py`, lines 704 to 721](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L704-L721): `add_reference` is offered only when the settings file switches it on, and only on macOS.
+[^number]: [`server.py`, lines 46 to 56](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L46-L56): each record has a number, shown as `[n]`, and the other tools take it.
+[^pages]: [`server.py`, lines 336 to 339](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L336-L339). The limit is 30 unless you change it in the settings.
+[^local]: The index is one file in your settings folder: [`config.py`, line 91](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/config.py#L91). The code holds no tracking or analytics. It goes online to install itself, to fetch or check the model for search by meaning ([`embeddings.py`, line 41](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/embeddings.py#L41)), and to fetch a PDF when you ask it to add a reference ([`writer.py`, line 448](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/writer.py#L448)).
+[^printed]: [`SKILL.md`, line 15](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/plugin/skills/endnote-library/SKILL.md?plain=1#L15). If no number is printed on the page, Claude is told to write "PDF p. 2" and to say so.
+[^empty]: [`server.py`, line 119](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L119) returns the empty answer. [Lines 51 and 52](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L51-L52) tell Claude to cite only what the tools return.
