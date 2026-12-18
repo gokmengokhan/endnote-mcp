@@ -7,9 +7,12 @@
   },
   "plugins": [
     {
-      "name": "endnote",
+      "name": "endnote-mcp",
       "source": "./plugin",
       "description": "The endnote-mcp server plus a skill for citing and quoting from your EndNote library."
     }
-  ]
+  ],
+  "renames": {
+    "endnote": "endnote-mcp"
+  }
 }
