@@ -9,7 +9,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/pictures/room-plan-dark-m.svg">
   <source media="(max-width: 600px)" srcset="docs/pictures/room-plan-light-m.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/room-plan-dark.svg">
-  <img src="docs/pictures/room-plan-light.svg" width="100%" alt="A floor plan of two joined rooms. The left room, with solid walls, is your computer: shelves for your EndNote library and PDFs, an index, and a desk called endnote-mcp. The right room is round: your chat with Claude, with a seat for you and a seat for Claude. One counter joins the rooms. A numbered line runs from you to Claude, across the counter, to the index and one shelf, and back across the counter to Claude. The line changes colour where it crosses.">
+  <img src="https://raw.githubusercontent.com/gokmengokhan/endnote-mcp/main/docs/pictures/room-plan-light.svg" width="100%" alt="A floor plan of two joined rooms. The left room, with solid walls, is your computer: shelves for your EndNote library and PDFs, an index, and a desk called endnote-mcp. The right room is round: your chat with Claude, with a seat for you and a seat for Claude. One counter joins the rooms. A numbered line runs from you to Claude, across the counter, to the index and one shelf, and back across the counter to Claude. The line changes colour where it crosses.">
 </picture>
 
 1. **You ask** Claude a question.
@@ -47,7 +47,7 @@ These rules lower the risk of invented references. They do not remove it: Claude
 
 It becomes part of your chat with Claude, and Anthropic handles it. Its [policy for personal plans](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) says that raw content from MCP tools like this one is not used to improve its models, unless you copy it into the chat yourself. The rest of the chat follows your privacy settings. Work and university plans have their own terms. Checked on 17 December 2026.
 
-If you use another AI app, its own terms apply. The [privacy page](PRIVACY.md) lists what the tool keeps on your computer and when it goes online.
+If you use another AI app, its own terms apply. The [privacy page](https://github.com/gokmengokhan/endnote-mcp/blob/main/PRIVACY.md) lists what the tool keeps on your computer and when it goes online.
 
 ## Try the desk
 
@@ -156,7 +156,7 @@ AI tools can invent references. In a 2026 test, 26 language models were asked to
 
 ## For librarians
 
-There is a [one-page desk sheet](docs/for-libraries.md). It says what the tool installs, reads, writes and sends, and how to try it on one machine. Some databases limit what readers may do with their PDFs in AI tools, so the sheet asks you to check your licences first.
+There is a [one-page desk sheet](https://github.com/gokmengokhan/endnote-mcp/blob/main/docs/for-libraries.md). It says what the tool installs, reads, writes and sends, and how to try it on one machine. Some databases limit what readers may do with their PDFs in AI tools, so the sheet asks you to check your licences first.
 
 ## Keeping the lights on: sponsors
 
@@ -178,9 +178,9 @@ Sponsors pay for maintenance. They do not buy your data, a say in what the tool 
 
 ## Cite the room
 
-> Gokmen, G. (2026). *EndNote MCP: Connecting EndNote Reference Libraries to Claude AI* (Version 1.6.0) [Computer software]. https://doi.org/10.5281/zenodo.18617546
+> Gokmen, G. (2026). *endnote-mcp: Connecting EndNote Reference Libraries to Claude AI* (Version 1.6.1) [Computer software]. https://doi.org/10.5281/zenodo.18617546
 
-Corrections that may affect citations you have already made are listed in [CORRECTIONS.md](CORRECTIONS.md).
+Corrections that may affect citations you have already made are listed in [CORRECTIONS.md](https://github.com/gokmengokhan/endnote-mcp/blob/main/CORRECTIONS.md).
 
 ## Everything on the desk: full reference
 
@@ -245,7 +245,7 @@ Quit and reopen Claude Desktop. You'll see "EndNote Library" in your MCP connect
 <details>
 <summary><b>Claude Code plugin and agent skill</b></summary>
 
-The repo includes a skill, [`endnote-library`](plugin/skills/endnote-library/SKILL.md), that teaches an agent how to work with your library: cite only records the tools return, take page numbers from the printed page rather than the PDF position, check quotations word for word, and verify a draft's references one by one.
+The repo includes a skill, [`endnote-library`](https://github.com/gokmengokhan/endnote-mcp/blob/main/plugin/skills/endnote-library/SKILL.md), that teaches an agent how to work with your library: cite only records the tools return, take page numbers from the printed page rather than the PDF position, check quotations word for word, and verify a draft's references one by one.
 
 **Claude Code.** Install the CLI and index your library first (steps 1–3 above), then run:
 
@@ -471,13 +471,13 @@ bash scripts/build_mcpb.sh
 # → dist/endnote-mcp.mcpb
 ```
 
-The build is a single cross-platform `.mcpb` file (~36 KB). Dependencies resolve at install time via the `uv` runtime bundled with Claude Desktop.
+The build is a single cross-platform `.mcpb` file (about 60 KB). Dependencies resolve at install time via the `uv` runtime bundled with Claude Desktop.
 
 > The format was called DXT and used the `.dxt` extension until it was renamed upstream to MCPB (MCP Bundles). See [modelcontextprotocol/mcpb](https://github.com/modelcontextprotocol/mcpb).
 
 #### Release
 
-Publishing runs on a tag push via [`.github/workflows/release.yml`](.github/workflows/release.yml), which uploads to PyPI and the MCP Registry using OIDC — no API tokens are stored in the repository.
+Publishing runs on a tag push via [`.github/workflows/release.yml`](https://github.com/gokmengokhan/endnote-mcp/blob/main/.github/workflows/release.yml), which uploads to PyPI and the MCP Registry using OIDC — no API tokens are stored in the repository.
 
 The version lives in eight places, and the registry rejects a `server.json` that does not exactly match the published PyPI release. Bump all of them, then verify before tagging:
 
@@ -493,14 +493,14 @@ git tag v1.4.12 && git push origin main --tags
 
 </details>
 
-<sub>endnote-mcp is an unofficial, independent open-source project by [Gokhan Gokmen](https://orcid.org/0000-0001-8883-1770). It is not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude. EndNote is a registered trademark of Clarivate. Free to use, change and share under the [AGPL-3.0 licence](LICENSE).</sub>
+<sub>endnote-mcp is an unofficial, independent open-source project by [Gokhan Gokmen](https://orcid.org/0000-0001-8883-1770). It is not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude. EndNote is a registered trademark of Clarivate. Free to use, change and share under the [AGPL-3.0 licence](https://github.com/gokmengokhan/endnote-mcp/blob/main/LICENSE).</sub>
 
 [^study]: Topaz, M., Zhang, Z., Roguin, N., Gupta, P., Li, Z., & Peltonen, L.-M. (2026). *Biomedical reference generation remains unreliable across 26 large language models* [Preprint]. arXiv. https://arxiv.org/abs/2609.14988
 [^rules]: For example, The National Archives (UK). *Visitor regulations*. https://www.nationalarchives.gov.uk/visit/plan-your-visit/visitor-regulations/
 [^adopt]: For example, Smithsonian Libraries and Archives. *Adopt-a-Book*. https://library.si.edu/donate/adopt-a-book
-[^readonly]: [`server.py`, lines 704 to 721](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L704-L721): `add_reference` is offered only when the settings file switches it on, and only on macOS.
-[^number]: [`server.py`, lines 46 to 56](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L46-L56): each record has a number, shown as `[n]`, and the other tools take it.
-[^pages]: [`server.py`, lines 336 to 339](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L336-L339). The limit is 30 unless you change it in the settings.
-[^local]: The index is one file in your settings folder: [`config.py`, line 91](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/config.py#L91). The code holds no tracking or analytics. It goes online to install itself, to fetch or check the model for search by meaning ([`embeddings.py`, line 41](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/embeddings.py#L41)), and to fetch a PDF when you ask it to add a reference ([`writer.py`, line 448](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/writer.py#L448)).
-[^printed]: [`SKILL.md`, line 15](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/plugin/skills/endnote-library/SKILL.md?plain=1#L15). If no number is printed on the page, Claude is told to write "PDF p. 2" and to say so.
-[^empty]: [`server.py`, line 119](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L119) returns the empty answer. [Lines 51 and 52](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/src/endnote_mcp/server.py#L51-L52) tell Claude to cite only what the tools return.
+[^readonly]: [`server.py`, lines 704 to 721](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L704-L721): `add_reference` is offered only when the settings file switches it on, and only on macOS.
+[^number]: [`server.py`, lines 46 to 56](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L46-L56): each record has a number, shown as `[n]`, and the other tools take it.
+[^pages]: [`server.py`, lines 336 to 339](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L336-L339). The limit is 30 unless you change it in the settings.
+[^local]: The index is one file in your settings folder: [`config.py`, line 91](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/config.py#L91). The code holds no tracking or analytics. It goes online to install itself, to fetch or check the model for search by meaning ([`embeddings.py`, line 41](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/embeddings.py#L41)), and to fetch a PDF when you ask it to add a reference ([`writer.py`, line 448](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/writer.py#L448)).
+[^printed]: [`SKILL.md`, line 15](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/plugin/skills/endnote-library/SKILL.md?plain=1#L15). If no number is printed on the page, Claude is told to write "PDF p. 2" and to say so.
+[^empty]: [`server.py`, line 119](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L119) returns the empty answer. [Lines 51 and 52](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L51-L52) tell Claude to cite only what the tools return.

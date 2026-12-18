@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software in your research, please cite it as below."
 type: software
-title: "EndNote MCP: Connecting EndNote Reference Libraries to Claude AI"
+title: "endnote-mcp: Connecting EndNote Reference Libraries to Claude AI"
 authors:
   - family-names: Gokmen
     given-names: Gokhan
     orcid: "https://orcid.org/0000-0001-8883-1770"
-version: 1.6.0
-date-released: "2026-12-17"
+version: 1.6.1
+date-released: "2026-12-18"
 doi: "10.5281/zenodo.18617546"
 url: "https://github.com/gokmengokhan/endnote-mcp"
 repository-code: "https://github.com/gokmengokhan/endnote-mcp"
@@ -26,8 +26,8 @@ keywords:
   - bibliography
   - bibtex
 abstract: >-
-  An MCP (Model Context Protocol) server that connects EndNote reference
-  libraries to Claude AI. Enables researchers to search references, read
+  An unofficial, independent MCP (Model Context Protocol) server that
+  connects EndNote reference libraries to Claude AI. Enables researchers to search references, read
   PDFs, format citations, export BibTeX, find related papers, and generate
   bibliographies directly within Claude Desktop conversations. Supports
   full-text search across PDF content, BM25-ranked metadata search,
