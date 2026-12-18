@@ -1,17 +1,19 @@
 <!-- mcp-name: io.github.gokmengokhan/endnote-mcp -->
-# EndNote MCP
+# endnote-mcp
 
 **A reading room for your EndNote library.** Your files stay on your computer. Claude sees only what it asks for. [Install it.](#register-how-to-install)
+
+<sub>Unofficial and independent: not made, endorsed or sponsored by Clarivate, which owns EndNote.</sub>
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/pictures/room-plan-dark-m.svg">
   <source media="(max-width: 600px)" srcset="docs/pictures/room-plan-light-m.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/room-plan-dark.svg">
-  <img src="docs/pictures/room-plan-light.svg" width="100%" alt="A floor plan of two joined rooms. The left room, with solid walls, is your computer: shelves for your EndNote library and PDFs, an index, and a desk called EndNote MCP. The right room is round: your chat with Claude, with a seat for you and a seat for Claude. One counter joins the rooms. A numbered line runs from you to Claude, across the counter, to the index and one shelf, and back across the counter to Claude. The line changes colour where it crosses.">
+  <img src="docs/pictures/room-plan-light.svg" width="100%" alt="A floor plan of two joined rooms. The left room, with solid walls, is your computer: shelves for your EndNote library and PDFs, an index, and a desk called endnote-mcp. The right room is round: your chat with Claude, with a seat for you and a seat for Claude. One counter joins the rooms. A numbered line runs from you to Claude, across the counter, to the index and one shelf, and back across the counter to Claude. The line changes colour where it crosses.">
 </picture>
 
 1. **You ask** Claude a question.
-2. **Claude asks the desk.** The desk is EndNote MCP. It runs on your computer.
+2. **Claude asks the desk.** The desk is endnote-mcp. It runs on your computer.
 3. **The desk searches the index** it made from your library.
 4. **It opens the PDF** and finds the passage.
 5. **Only the results and that passage cross the counter.** Claude gives the record number and the page.
@@ -158,7 +160,7 @@ There is a [one-page desk sheet](docs/for-libraries.md). It says what the tool i
 
 ## Keeping the lights on: sponsors
 
-EndNote MCP is free and has no funder. Some libraries run adopt-a-book schemes, where a gift helps to look after a book.[^adopt] You can do the same here with one part of the tool.
+endnote-mcp is free and has no funder. Some libraries run adopt-a-book schemes, where a gift helps to look after a book.[^adopt] You can do the same here with one part of the tool.
 
 | Adopt | What your money keeps working | Kept by |
 |---|---|---|
@@ -491,7 +493,7 @@ git tag v1.4.12 && git push origin main --tags
 
 </details>
 
-<sub>EndNote MCP is an independent open-source project by [Gokhan Gokmen](https://orcid.org/0000-0001-8883-1770). It is not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude. Free to use, change and share under the [AGPL-3.0 licence](LICENSE).</sub>
+<sub>endnote-mcp is an unofficial, independent open-source project by [Gokhan Gokmen](https://orcid.org/0000-0001-8883-1770). It is not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude. EndNote is a registered trademark of Clarivate. Free to use, change and share under the [AGPL-3.0 licence](LICENSE).</sub>
 
 [^study]: Topaz, M., Zhang, Z., Roguin, N., Gupta, P., Li, Z., & Peltonen, L.-M. (2026). *Biomedical reference generation remains unreliable across 26 large language models* [Preprint]. arXiv. https://arxiv.org/abs/2609.14988
 [^rules]: For example, The National Archives (UK). *Visitor regulations*. https://www.nationalarchives.gov.uk/visit/plan-your-visit/visitor-regulations/

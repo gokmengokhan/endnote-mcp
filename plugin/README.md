@@ -1,4 +1,6 @@
-# EndNote MCP
+# endnote-mcp
+
+<sub>Unofficial and independent: not made, endorsed or sponsored by Clarivate, which owns EndNote.</sub>
 
 Let Claude search, read and cite your own EndNote library. This plugin has two parts:
 
@@ -30,4 +32,4 @@ By default it only reads your library. Adding references to EndNote is a separat
 
 ## About
 
-Free and open source (AGPL-3.0), by Gokhan Gokmen. Full guide: [github.com/gokmengokhan/endnote-mcp](https://github.com/gokmengokhan/endnote-mcp). It is an independent project, not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude.
+Free and open source (AGPL-3.0), by Gokhan Gokmen. Full guide: [github.com/gokmengokhan/endnote-mcp](https://github.com/gokmengokhan/endnote-mcp). It is an unofficial, independent project, not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude. EndNote is a registered trademark of Clarivate.

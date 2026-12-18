@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gokmengokhan/endnote-mcp",
-  "description": "Search, read and cite your EndNote library from Claude and other AI apps, with live Word citations",
+  "description": "Unofficial: search, read and cite your EndNote library from AI apps, with live Word citations",
   "repository": {
     "url": "https://github.com/gokmengokhan/endnote-mcp",
     "source": "github"
