@@ -172,9 +172,7 @@ endnote-mcp is free and has no funder. Some libraries run adopt-a-book schemes, 
 
 Sponsors pay for maintenance. They do not buy your data, a say in what the tool returns, or features that others cannot have.
 
-<!-- When your GitHub Sponsors page is live, remove this comment and the one below.
 [**Become a sponsor**](https://github.com/sponsors/gokmengokhan)
--->
 
 ## Cite the room
 
