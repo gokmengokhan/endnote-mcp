@@ -1,7 +1,7 @@
 <!-- mcp-name: io.github.gokmengokhan/endnote-mcp -->
 # EndNote MCP
 
-**A reading room for your EndNote library.** Claude takes a seat. Your books stay on the shelf. [Install it.](#register-how-to-install)
+**A reading room for your EndNote library.** Your files stay on your computer. Claude sees only what it asks for. [Install it.](#register-how-to-install)
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/pictures/room-plan-dark-m.svg">
