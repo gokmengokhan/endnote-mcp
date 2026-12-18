@@ -22,6 +22,14 @@ The plugin does not install the server for you. You need EndNote 20 or later and
 3. In a terminal, run `endnote-mcp setup`. It finds the export and your PDFs, then builds the search index.
 4. Restart Claude.
 
+To install the plugin from this repository rather than from the Claude directory, run this in Claude Code:
+
+```
+/plugin install endnote-mcp --marketplace gokmengokhan/endnote-mcp
+```
+
+On Claude Code before 2.1.275, run `/plugin marketplace add gokmengokhan/endnote-mcp`, then `/plugin install endnote-mcp@endnote-mcp`.
+
 The plugin works in Claude Code, and in Cowork when the session runs on your computer. For ordinary chats in the Claude desktop app, use the [Claude Desktop bundle](https://github.com/gokmengokhan/endnote-mcp#register-how-to-install).
 
 ## What it runs and sends

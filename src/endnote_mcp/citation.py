@@ -654,7 +654,7 @@ def _nest(title: str, outer: str = '"') -> str:
     title = re.sub(r'"([^"]*)"', "\x01\\1\x01", title)
     title = re.sub("\u201c([^\u201d]*)\u201d", "\x02\\1\x03", title)
     title = re.sub(r"(?<!\w)'(.*?)'(?!\w)", r'"\1"', title)
-    title = re.sub("\u2018(.*?)\u2019(?!\w)", "\u201c\\1\u201d", title)
+    title = re.sub("\u2018(.*?)\u2019(?!\\w)", "\u201c\\1\u201d", title)
     for placeholder, mark in marks.items():
         title = title.replace(placeholder, mark)
     return title
