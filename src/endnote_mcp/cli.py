@@ -53,7 +53,7 @@ def cli():
 def setup():
     """Interactive setup wizard — finds your library and configures everything."""
     click.echo()
-    click.secho("  EndNote MCP — Setup Wizard", bold=True)
+    click.secho("  endnote-mcp — Setup Wizard", bold=True)
     click.secho("  Connect your reference library to Claude\n", dim=True)
 
     config_dir = get_config_dir()
@@ -170,7 +170,7 @@ def status(config):
     conn.close()
 
     click.echo()
-    click.secho("  EndNote MCP — Library Status", bold=True)
+    click.secho("  endnote-mcp — Library Status", bold=True)
     click.echo(f"  Config:       {config_path}")
     click.echo(f"  XML source:   {cfg.endnote_xml}")
     click.echo(f"  PDF dir:      {cfg.pdf_dir}")

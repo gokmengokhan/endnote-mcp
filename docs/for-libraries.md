@@ -1,4 +1,4 @@
-# EndNote MCP: a sheet for librarians and IT staff
+# endnote-mcp: a sheet for librarians and IT staff
 
 One page. Version 1.6.0, checked on 17 December 2026.
 
@@ -42,4 +42,4 @@ An owner can decide which desktop extensions people may install. When that list 
 
 Delete the extension in Claude Desktop, then delete the `endnote-mcp` settings folder. The EndNote library is not affected.
 
-<sub>EndNote MCP is an independent open-source project by [Gokhan Gokmen](https://orcid.org/0000-0001-8883-1770). It is not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude. Free to use, change and share under the [AGPL-3.0 licence](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/LICENSE).</sub>
+<sub>endnote-mcp is an unofficial, independent open-source project by [Gokhan Gokmen](https://orcid.org/0000-0001-8883-1770). It is not made, endorsed or sponsored by Clarivate, which owns EndNote, or by Anthropic, which makes Claude. EndNote is a registered trademark of Clarivate. Free to use, change and share under the [AGPL-3.0 licence](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.0/LICENSE).</sub>

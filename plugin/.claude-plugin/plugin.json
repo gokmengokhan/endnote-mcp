@@ -1,8 +1,8 @@
 {
   "name": "endnote-mcp",
-  "displayName": "EndNote MCP",
+  "displayName": "endnote-mcp",
   "version": "1.6.0",
-  "description": "Search, read and cite your own EndNote library: find sources, check quotations and references, and write text with live EndNote citations for Word. Needs the free endnote-mcp server installed first.",
+  "description": "Unofficial tool to search, read and cite your own EndNote library: find sources, check quotations and references, and write text with live EndNote citations for Word. Needs the free endnote-mcp server installed first.",
   "author": {
     "name": "Gokhan Gokmen",
     "url": "https://github.com/gokmengokhan"
