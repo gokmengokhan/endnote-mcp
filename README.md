@@ -49,7 +49,7 @@ If you use another AI app, its own terms apply. The [privacy page](PRIVACY.md) l
 
 ## Try the desk
 
-Pick a question. Tool results on this page are real, shortened to fit. They come from the author's own library, on 17 December 2026.
+Pick a question. The tool results in the first and last are real, shortened to fit. The record in the second is made up.
 
 <details>
 <summary><b>"What did Knight mean by uncertainty? Quote him, with the page."</b></summary>
@@ -69,7 +69,7 @@ What would you do next?
 
 - <details><summary>Cite Knight, 1921, p. 19.</summary>
 
-  Not yet. You have read Derbyshire, not Knight. Your copy of Knight, record 2606, is a scan: 36 of its 388 pages have text, so the desk could not check the original.
+  Not yet. You have read Derbyshire, not Knight. The desk found the sentence only where Derbyshire quotes it, so nothing has checked it against Knight's book.
 
   </details>
 - <details><summary>Cite it second hand.</summary>
@@ -86,38 +86,38 @@ What would you do next?
 </details>
 
 <details>
-<summary><b>"Cite record 1562."</b></summary>
+<summary><b>"Cite record 42."</b></summary>
 
-The desk gives you this.
+This record is made up, to show the problem. The desk gives you this.
 
-> Griffin, P. M. A., & Grote, P. G. (n.d.). WHEN IS MORE UNCERTAINTY BETTER? A MODEL OF UNCERTAINTY REGULATION AND EFFECTIVENESS. *Academy of Management Review*, *0*(ja), null. https://doi.org/10.5465/amr.2018.0271
+> Smith, P. J. (n.d.). AN EXAMPLE ARTICLE. *Example Journal*, *0*(ja), null.
 
 What went wrong?
 
 - <details><summary>Claude made it up.</summary>
 
-  No. The desk copied the record as it stands. The record has no year, and "Professor" was typed into the names.
+  No. The desk copied the record as it stands. The record has no year, the title is in capitals, and "Professor" was typed into the author's name, so it became the initial P.
 
   </details>
 - <details><summary>The record is wrong.</summary>
 
-  Yes. A wrong record gives a wrong citation. The same article is in the library a second time, as record 3606, and that one is right:
+  Yes. A wrong record gives a wrong citation. Fix the record in EndNote, then export again. The desk then gives you this:
 
-  > Griffin, M. A., & Grote, G. (2020). When Is More Uncertainty Better? A Model of Uncertainty Regulation and Effectiveness. *Academy of Management Review*, *45*(4), 745–765. https://doi.org/10.5465/amr.2018.0271
+  > Smith, J. (2020). An example article. *Example Journal*, *12*(3), 45–67.
 
-  Fix or merge the record in EndNote, then export again.
+  If the same article is in your library twice, merge the two.
 
   </details>
 
 </details>
 
 <details>
-<summary><b>"What do I have on crew fatigue and hydrogen?"</b></summary>
+<summary><b>"What do I have on medieval beekeeping?"</b></summary>
 
 ```text
-search_references  crew fatigue hydrogen
+search_references  medieval beekeeping
 
-No references found for: crew fatigue hydrogen
+No references found for: medieval beekeeping
 ```
 
 Does that mean nothing has been written about it?
