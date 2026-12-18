@@ -44,6 +44,7 @@ Homepage = "https://github.com/gokmengokhan/endnote-mcp"
 Documentation = "https://github.com/gokmengokhan/endnote-mcp#readme"
 Repository = "https://github.com/gokmengokhan/endnote-mcp"
 Issues = "https://github.com/gokmengokhan/endnote-mcp/issues"
+Funding = "https://github.com/sponsors/gokmengokhan"
 
 [build-system]
 requires = ["hatchling"]
