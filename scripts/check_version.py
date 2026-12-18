@@ -3,10 +3,10 @@
 
 The MCP registry rejects a server.json whose version does not exactly match a
 published PyPI release, and that mismatch is invisible until the publish step
-fails. Four files hold the version independently, so check them together.
+fails. Several files hold the version independently, so check them together.
 
 Usage:
-    python scripts/check_version.py           # the four files agree
+    python scripts/check_version.py           # the files agree
     python scripts/check_version.py v1.4.10   # ...and match this release tag
 """
 
@@ -58,6 +58,9 @@ def _readme_version(text: str) -> str:
 def versions() -> dict[str, str]:
     server = json.loads((ROOT / "server.json").read_text("utf-8"))
     manifest = json.loads((ROOT / "mcpb" / "manifest.json").read_text("utf-8"))
+    plugin = json.loads(
+        (ROOT / "plugin" / ".claude-plugin" / "plugin.json").read_text("utf-8")
+    )
 
     return {
         "pyproject.toml": _pyproject_version((ROOT / "pyproject.toml").read_text("utf-8")),
@@ -69,6 +72,7 @@ def versions() -> dict[str, str]:
         "mcpb/pyproject.toml": _pyproject_version(
             (ROOT / "mcpb" / "pyproject.toml").read_text("utf-8")
         ),
+        "plugin/.claude-plugin/plugin.json": plugin["version"],
     }
 
 

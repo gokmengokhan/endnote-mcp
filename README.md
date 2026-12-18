@@ -8,12 +8,17 @@
 
 <!-- mcp-name: io.github.gokmengokhan/endnote-mcp -->
 
-Connect your EndNote reference library to Claude AI. Search references, read PDFs, format citations, find related papers, and generate bibliographies — all directly in Claude Desktop conversations.
+Connect your EndNote library to Claude and other AI assistants. Search your references, read the PDFs, format citations, and write text whose citations turn live in Word.
+
+![You ask Claude for a sentence citing your library. Claude replies with EndNote temporary citations such as {Walters, 2023 #12}, and in Word EndNote turns them into formatted citations with a reference list.](https://raw.githubusercontent.com/gokmengokhan/endnote-mcp/main/docs/images/word-citations.png)
+
+**Install:** [Claude Desktop, no terminal needed](#install-desktop-bundle--recommended) · [Terminal](#install-cli--from-pypi) · [Claude Code](#claude-code-plugin-and-agent-skill) · [Other AI apps](#other-ai-apps)
 
 ## What It Does
 
 Once set up, you can ask Claude things like:
 
+- *"Draft this paragraph with EndNote citations for Word"* ([how it works](#live-citations-in-word))
 - *"Search my library for social capital and Bourdieu"*
 - *"Find papers about how organisations deal with uncertainty"* (semantic search)
 - *"Find references related to paper #3844"*
@@ -22,14 +27,14 @@ Once set up, you can ask Claude things like:
 - *"Export references 12, 45, 78 as BibTeX"*
 - *"Read pages 5-7 from that Smith et al. paper"*
 
-Claude searches your **local** library — nothing is uploaded to the cloud beyond the normal conversation.
+The index is built and searched on your own computer. What Claude looks up, such as search results or pages of a PDF, becomes part of your conversation, like anything you type there. See [Privacy](https://github.com/gokmengokhan/endnote-mcp/blob/main/PRIVACY.md).
 
 ## How It Works
 
 ```
 EndNote Library → XML Export → endnote-mcp index → SQLite Database (FTS5 + Embeddings)
                                                           ↕
-                                   Claude Desktop ← MCP Server (12 tools)
+                          Claude or another AI app ← MCP Server (12 tools)
 ```
 
 Your references and PDF text are indexed into a local SQLite database with full-text search. Optionally, AI embeddings enable semantic search — finding papers by meaning, not just keywords. When semantic dependencies are installed, new references are automatically embedded during indexing. Claude connects through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
@@ -37,7 +42,7 @@ Your references and PDF text are indexed into a local SQLite database with full-
 ## Requirements
 
 - **EndNote 20+** (any edition)
-- **Claude Desktop** app
+- **Claude Desktop**, or [another app that runs local MCP servers](#other-ai-apps)
 
 The bundle installer below has no other prerequisites — Claude Desktop manages Python and dependencies. The CLI install path additionally needs Python 3.10+ and uv (or pip).
 
@@ -111,14 +116,33 @@ The repo includes a skill, [`endnote-library`](plugin/skills/endnote-library/SKI
 **Claude Code.** Install the CLI and index your library first (steps 1–3 above), then run:
 
 ```
-/plugin install endnote --marketplace gokmengokhan/endnote-mcp
+/plugin install endnote-mcp --marketplace gokmengokhan/endnote-mcp
 ```
 
-On Claude Code before 2.1.275, run `/plugin marketplace add gokmengokhan/endnote-mcp`, then `/plugin install endnote@endnote-mcp`. The plugin adds the skill and starts the server with `endnote-mcp serve`, so that command must be on your PATH. If you already added the server with `claude mcp add` and the same command, Claude Code connects it only once; if yours uses another command or path, remove it with `claude mcp remove endnote` to avoid duplicate tools.
+On Claude Code before 2.1.275, run `/plugin marketplace add gokmengokhan/endnote-mcp`, then `/plugin install endnote-mcp@endnote-mcp`. The plugin adds the skill and starts the server with `endnote-mcp serve`, so that command must be on your PATH. If you already added the server with `claude mcp add` and the same command, Claude Code connects it only once; if yours uses another command or path, remove it with `claude mcp remove endnote` to avoid duplicate tools.
 
 **Claude Desktop.** Zip the `plugin/skills/endnote-library/` folder and upload it under Customize > Skills.
 
 **Other agents.** Agents that read Agent Skills (`SKILL.md` folders) can use the same skill: copy `plugin/skills/endnote-library/` into the agent's skills directory.
+
+## Other AI Apps
+
+endnote-mcp is a standard MCP server, so any app that can start a local (stdio) MCP server should be able to use it. It is tested with Claude Desktop and Claude Code; tell us in [an issue](https://github.com/gokmengokhan/endnote-mcp/issues) how it goes elsewhere.
+
+[Install the CLI](#install-cli--from-pypi) and run `endnote-mcp setup`, then add the server to the app's MCP settings. Most apps use this form:
+
+```json
+{
+  "mcpServers": {
+    "endnote": {
+      "command": "endnote-mcp",
+      "args": ["serve"]
+    }
+  }
+}
+```
+
+If the app can't find the command, give its full path, which `which endnote-mcp` prints (`where endnote-mcp` on Windows). Apps that run only in a browser can't reach a server on your computer.
 
 ## Semantic Search (Optional)
 
@@ -294,11 +318,12 @@ Generates complete entries with proper entry types (`@article`, `@book`, `@inpro
 
 Publishing runs on a tag push via [`.github/workflows/release.yml`](.github/workflows/release.yml), which uploads to PyPI and the MCP Registry using OIDC — no API tokens are stored in the repository.
 
-The version lives in seven places, and the registry rejects a `server.json` that does not exactly match the published PyPI release. Bump all of them, then verify before tagging:
+The version lives in eight places, and the registry rejects a `server.json` that does not exactly match the published PyPI release. Bump all of them, then verify before tagging:
 
 ```bash
 # pyproject.toml, server.json (x2), CITATION.cff, the README citation
-# block, mcpb/manifest.json and mcpb/pyproject.toml
+# block, mcpb/manifest.json, mcpb/pyproject.toml and
+# plugin/.claude-plugin/plugin.json
 python scripts/check_version.py v1.4.12
 
 git commit -am "Bump version to 1.4.12"
@@ -316,3 +341,5 @@ Or use the "Cite this repository" button on GitHub for BibTeX/APA formats.
 ## License
 
 AGPL-3.0 — free to use, modify, and distribute. See [LICENSE](LICENSE) for details.
+
+This is an independent project, not affiliated with or endorsed by Clarivate, the maker of EndNote.
