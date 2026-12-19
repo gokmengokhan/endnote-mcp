@@ -177,7 +177,7 @@ Sponsors pay for maintenance. They do not buy your data, a say in what the tool 
 
 ## Cite the room
 
-> Gokmen, G. (2026). *endnote-mcp: Connecting EndNote Reference Libraries to Claude AI* (Version 1.6.1) [Computer software]. https://doi.org/10.5281/zenodo.18617546
+> Gokmen, G. (2026). *endnote-mcp: Connecting EndNote Reference Libraries to Claude AI* (Version 1.6.2) [Computer software]. https://doi.org/10.5281/zenodo.18617546
 
 Corrections that may affect citations you have already made are listed in [CORRECTIONS.md](https://github.com/gokmengokhan/endnote-mcp/blob/main/CORRECTIONS.md).
 
@@ -497,9 +497,9 @@ git tag v1.4.12 && git push origin main --tags
 [^study]: Topaz, M., Zhang, Z., Roguin, N., Gupta, P., Li, Z., & Peltonen, L.-M. (2026). *Biomedical reference generation remains unreliable across 26 large language models* [Preprint]. arXiv. https://arxiv.org/abs/2609.14988
 [^rules]: For example, The National Archives (UK). *Visitor regulations*. https://www.nationalarchives.gov.uk/visit/plan-your-visit/visitor-regulations/
 [^adopt]: For example, Smithsonian Libraries and Archives. *Adopt-a-Book*. https://library.si.edu/donate/adopt-a-book
-[^readonly]: [`server.py`, lines 704 to 721](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L704-L721): `add_reference` is offered only when the settings file switches it on, and only on macOS.
-[^number]: [`server.py`, lines 46 to 56](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L46-L56): each record has a number, shown as `[n]`, and the other tools take it.
-[^pages]: [`server.py`, lines 336 to 339](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L336-L339). The limit is 30 unless you change it in the settings.
-[^local]: The index is one file in your settings folder: [`config.py`, line 91](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/config.py#L91). The code holds no tracking or analytics. It goes online to install itself, to fetch or check the model for search by meaning ([`embeddings.py`, line 41](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/embeddings.py#L41)), and to fetch a PDF when you ask it to add a reference ([`writer.py`, line 448](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/writer.py#L448)).
-[^printed]: [`SKILL.md`, line 15](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/plugin/skills/endnote-library/SKILL.md?plain=1#L15). If no number is printed on the page, Claude is told to write "PDF p. 2" and to say so.
-[^empty]: [`server.py`, line 119](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L119) returns the empty answer. [Lines 51 and 52](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.1/src/endnote_mcp/server.py#L51-L52) tell Claude to cite only what the tools return.
+[^readonly]: [`server.py`, lines 704 to 721](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/src/endnote_mcp/server.py#L704-L721): `add_reference` is offered only when the settings file switches it on, and only on macOS.
+[^number]: [`server.py`, lines 46 to 56](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/src/endnote_mcp/server.py#L46-L56): each record has a number, shown as `[n]`, and the other tools take it.
+[^pages]: [`server.py`, lines 336 to 339](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/src/endnote_mcp/server.py#L336-L339). The limit is 30 unless you change it in the settings.
+[^local]: The index is one file in your settings folder: [`config.py`, line 91](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/src/endnote_mcp/config.py#L91). The code holds no tracking or analytics. It goes online to install itself, to fetch or check the model for search by meaning ([`embeddings.py`, line 41](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/src/endnote_mcp/embeddings.py#L41)), and to fetch a PDF when you ask it to add a reference ([`writer.py`, line 448](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/src/endnote_mcp/writer.py#L448)).
+[^printed]: [`SKILL.md`, line 15](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/plugin/skills/endnote-library/SKILL.md?plain=1#L15). If no number is printed on the page, Claude is told to write "PDF p. 2" and to say so.
+[^empty]: [`server.py`, line 119](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/src/endnote_mcp/server.py#L119) returns the empty answer. [Lines 51 and 52](https://github.com/gokmengokhan/endnote-mcp/blob/v1.6.2/src/endnote_mcp/server.py#L51-L52) tell Claude to cite only what the tools return.
