@@ -24,6 +24,7 @@ The line changes colour where it leaves your computer.
 [![PyPI](https://img.shields.io/pypi/v/endnote-mcp)](https://pypi.org/project/endnote-mcp/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18617546-1f6feb)](https://doi.org/10.5281/zenodo.18617546)
 [![License](https://img.shields.io/pypi/l/endnote-mcp)](https://github.com/gokmengokhan/endnote-mcp/blob/main/LICENSE)
+[![gokmengokhan/endnote-mcp MCP server](https://glama.ai/mcp/servers/gokmengokhan/endnote-mcp/badges/score.svg)](https://glama.ai/mcp/servers/gokmengokhan/endnote-mcp)
 
 ## Rules of the room
 
