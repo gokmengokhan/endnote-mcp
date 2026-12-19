@@ -49,15 +49,19 @@ def _find_all_text(record: etree._Element, xpath: str) -> list[str]:
     return [_text(el) for el in record.findall(xpath) if _text(el)]
 
 
-def _extract_pdf_filename(record: etree._Element) -> str:
-    """Extract the PDF filename from internal-pdf:// URLs."""
+def _extract_pdf_path(record: etree._Element) -> str:
+    """Path of the record's first PDF inside the PDF folder, or "" if it has none.
+
+    EndNote gives each attachment a numbered folder (0123456789/smith.pdf). The
+    folder has to stay: many records can hold a file called main.pdf.
+
+    EndNote lists every file attachment under <pdf-urls>, not only PDFs, so a
+    Word or .ris file can come before the PDF.
+    """
     for url_el in record.findall(".//urls/pdf-urls/url"):
         url_text = _text(url_el)
-        if url_text.startswith("internal-pdf://"):
-            # internal-pdf://filename.pdf or internal-pdf://0123456789/filename.pdf
-            path_part = url_text.replace("internal-pdf://", "")
-            # Return the last component (the actual filename)
-            return path_part.split("/")[-1]
+        if url_text.startswith("internal-pdf://") and url_text.lower().endswith(".pdf"):
+            return url_text.removeprefix("internal-pdf://").lstrip("/")
     return ""
 
 
@@ -106,7 +110,7 @@ def _record_to_ref(record: etree._Element) -> dict | None:
         "label": _find_text(record, ".//label"),
         "notes": _find_text(record, ".//notes"),
         "research_notes": _find_text(record, ".//research-notes"),
-        "pdf_path": _extract_pdf_filename(record),
+        "pdf_path": _extract_pdf_path(record),
         "access_date": access_date,
     }
 

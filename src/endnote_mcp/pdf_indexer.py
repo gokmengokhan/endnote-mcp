@@ -41,9 +41,20 @@ def _timeout_handler(signum, frame):
 
 logger = logging.getLogger(__name__)
 
-# Cached filename → path mapping (built once per pdf_dir)
-_pdf_cache: dict[str, Path] = {}
+# Cached filename → paths mapping (built once per pdf_dir). Several attachments
+# can share a filename, so each name keeps every path it was found at.
+_pdf_cache: dict[str, list[Path]] = {}
 _pdf_cache_dir: Path | None = None
+
+
+def _name_forms(name: str) -> list[str]:
+    """The ways one filename may be written: as given, URL-decoded, and both in NFC.
+
+    macOS stores filenames in NFD while EndNote's XML has them in NFC.
+    """
+    forms = [name, unquote(name)]
+    forms += [unicodedata.normalize("NFC", form) for form in forms]
+    return list(dict.fromkeys(forms))
 
 
 def _build_pdf_cache(pdf_dir: Path) -> None:
@@ -53,22 +64,20 @@ def _build_pdf_cache(pdf_dir: Path) -> None:
         return
     logger.info("Building PDF file cache for %s...", pdf_dir)
     _pdf_cache = {}
+    count = 0
     for path in pdf_dir.rglob("*.[pP][dD][fF]"):
-        # macOS APFS stores filenames in NFD; XML exports them in NFC.
-        # Index both forms so lookups match regardless of normalization.
-        name = path.name
-        _pdf_cache[name] = path
-        nfc_name = unicodedata.normalize("NFC", name)
-        if nfc_name != name:
-            _pdf_cache[nfc_name] = path
-        decoded = unquote(name)
-        if decoded != name:
-            _pdf_cache[decoded] = path
-            nfc_decoded = unicodedata.normalize("NFC", decoded)
-            if nfc_decoded != decoded:
-                _pdf_cache[nfc_decoded] = path
+        count += 1
+        for form in _name_forms(path.name):
+            _pdf_cache.setdefault(form, []).append(path)
     _pdf_cache_dir = pdf_dir
-    logger.info("Cached %d PDF files.", len(_pdf_cache))
+    logger.info("Cached %d PDF files.", count)
+
+
+def _paths_named(pdf_dir: Path, filename: str) -> list[Path]:
+    """Every PDF under pdf_dir with this filename."""
+    _build_pdf_cache(pdf_dir)
+    found = (path for form in _name_forms(filename) for path in _pdf_cache.get(form, []))
+    return list(dict.fromkeys(found))
 
 
 def extract_pages(pdf_path: str | Path, timeout: int = 30) -> list[tuple[int, str]]:
@@ -154,45 +163,51 @@ def read_pages(pdf_path: str | Path, start: int, end: int) -> list[dict]:
     return results
 
 
-def find_pdf(pdf_dir: Path, pdf_filename: str) -> Path | None:
-    """Locate a PDF file in the pdf_dir using a cached lookup.
+def find_pdf(pdf_dir: Path, pdf_path: str) -> Path | None:
+    """Locate a record's PDF, given its path as EndNote stores it.
 
-    On first call, scans the entire pdf_dir once and caches all PDF paths.
-    Subsequent lookups are O(1) dict lookups instead of recursive searches.
+    That path is normally "0123456789/smith.pdf". If the file is not there, a
+    file of the same name is accepted only when it must be the same attachment:
+    it sits in a folder of the same name, or loose in pdf_dir. Any other match
+    could be a different paper, so the answer is None rather than a guess.
+
+    A path without a folder (an index made before 1.6.2) is looked up by name,
+    and found only if a single file has that name.
     """
-    if not pdf_filename:
+    if not pdf_path:
         return None
 
-    # Direct path (fastest)
-    direct = pdf_dir / pdf_filename
-    if direct.exists():
-        return direct
+    for form in _name_forms(pdf_path):
+        relative = Path(form)
+        if relative.is_absolute() or ".." in relative.parts:
+            continue  # never leave pdf_dir
+        direct = pdf_dir / relative
+        if direct.exists():
+            return direct
 
-    # Build cache on first use
-    _build_pdf_cache(pdf_dir)
+    *folders, filename = pdf_path.split("/")
+    candidates = _paths_named(pdf_dir, filename)
+    if folders:
+        candidates = (
+            [path for path in candidates if path.parent.name == folders[-1]]
+            or [path for path in candidates if path.parent == pdf_dir]
+        )
+    return candidates[0] if len(candidates) == 1 else None
 
-    # Lookup by filename
-    result = _pdf_cache.get(pdf_filename)
-    if result:
-        return result
 
-    # Try NFC normalization (XML is NFC, macOS filenames are NFD)
-    nfc = unicodedata.normalize("NFC", pdf_filename)
-    if nfc != pdf_filename:
-        result = _pdf_cache.get(nfc)
-        if result:
-            return result
+def indexed_text_is_stale(pdf_dir: Path, old_path: str, new_path: str) -> bool:
+    """Whether text indexed for old_path may not belong to the PDF at new_path.
 
-    # Try URL-decoded name
-    decoded = unquote(pdf_filename)
-    if decoded != pdf_filename:
-        result = _pdf_cache.get(decoded)
-        if result:
-            return result
-        nfc_decoded = unicodedata.normalize("NFC", decoded)
-        if nfc_decoded != decoded:
-            result = _pdf_cache.get(nfc_decoded)
-            if result:
-                return result
-
-    return None
+    Indexes made before 1.6.2 kept only the filename and could take the text
+    from another record's file of the same name. Where the name is unique the
+    text is right, so moving to the full path costs no new extraction.
+    """
+    if old_path == new_path:
+        return False
+    filename = new_path.split("/")[-1]
+    if old_path != filename:
+        return True  # the record has a different PDF now
+    same_name = _paths_named(pdf_dir, filename)
+    if len(same_name) == 1:
+        return find_pdf(pdf_dir, new_path) is None  # the one file is another record's
+    return len(same_name) > 1

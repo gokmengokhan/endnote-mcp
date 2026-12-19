@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from endnote_mcp.endnote_parser import parse_endnote_xml
 
 
@@ -40,14 +42,35 @@ def test_parse_keywords_json(sample_xml):
     assert keywords == ["testing", "automation"]
 
 
-def test_parse_pdf_filename(sample_xml):
+def test_parse_pdf_path(sample_xml):
     records = list(parse_endnote_xml(sample_xml))
     # Record 1: simple internal-pdf://smith2020.pdf
     assert records[0]["pdf_path"] == "smith2020.pdf"
     # Record 2: no PDF URL
     assert records[1]["pdf_path"] == ""
     # Record 3: internal-pdf://0123456789/davis2021.pdf (subdirectory)
-    assert records[2]["pdf_path"] == "davis2021.pdf"
+    assert records[2]["pdf_path"] == "0123456789/davis2021.pdf"
+
+
+@pytest.mark.parametrize(
+    "attachments, expected",
+    [
+        (["1/notes.docx", "2/paper.pdf"], "2/paper.pdf"),
+        (["1/export.ris", "2/PAPER.PDF", "3/other.pdf"], "2/PAPER.PDF"),
+        (["1/first.pdf", "2/second.pdf"], "1/first.pdf"),
+        (["1/notes.docx"], ""),
+    ],
+)
+def test_pdf_path_skips_other_attachments(attachments, expected):
+    """EndNote lists Word and .ris attachments under <pdf-urls> too."""
+    from endnote_mcp.endnote_parser import parse_endnote_xml_string
+
+    urls = "".join(f"<url>internal-pdf://{a}</url>" for a in attachments)
+    text = (
+        "<xml><records><record><rec-number>7</rec-number>"
+        f"<urls><pdf-urls>{urls}</pdf-urls></urls></record></records></xml>"
+    )
+    assert parse_endnote_xml_string(text)[0]["pdf_path"] == expected
 
 
 def test_parse_book_fields(sample_xml):
@@ -91,7 +114,7 @@ def test_parse_xml_string():
     assert ref["rec_number"] == 7 and ref["ref_type"] == "Report"
     assert ref["title"] == "Scotland’s Blue Economy"
     assert json.loads(ref["authors"]) == ["Scottish Government,"]
-    assert ref["pdf_path"] == "r.pdf"
+    assert ref["pdf_path"] == "1234567890/r.pdf"
 
 
 def test_access_dates():
