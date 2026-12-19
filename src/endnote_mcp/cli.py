@@ -550,9 +550,11 @@ def _run_index(config_path, *, full=False, skip_pdfs=False):
     """Run the indexing process with progress display."""
     from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn, TimeRemainingColumn
     from endnote_mcp.config import Config
-    from endnote_mcp.db import connect, clear_all, upsert_reference, insert_pdf_page, get_stats
+    from endnote_mcp.db import (
+        connect, clear_all, delete_pdf_pages, get_stats, insert_pdf_page, upsert_reference,
+    )
     from endnote_mcp.endnote_parser import parse_endnote_xml
-    from endnote_mcp.pdf_indexer import extract_pages, find_pdf
+    from endnote_mcp.pdf_indexer import extract_pages, find_pdf, indexed_text_is_stale
 
     cfg = Config.load(config_path)
 
@@ -571,6 +573,13 @@ def _run_index(config_path, *, full=False, skip_pdfs=False):
     click.echo(f"Reading {cfg.endnote_xml.name}...")
     ref_count = 0
     pdf_refs = []
+    stale_count = 0
+    # PDF path of every record whose text is already in the index
+    indexed_paths = dict(conn.execute("""
+        SELECT rec_number, COALESCE(pdf_path, '') FROM references_
+        WHERE rec_number IN (SELECT rec_number FROM pdf_pages)
+    """).fetchall())
+    pdf_dir_available = cfg.pdf_dir.is_dir()
 
     with Progress(
         SpinnerColumn(),
@@ -582,6 +591,18 @@ def _run_index(config_path, *, full=False, skip_pdfs=False):
         task = progress.add_task("Parsing references...", total=None)
 
         for ref in parse_endnote_xml(cfg.endnote_xml):
+            rec_number = ref["rec_number"]
+            if rec_number in indexed_paths:
+                old_path = indexed_paths[rec_number]
+                if not pdf_dir_available:
+                    # Nothing to compare with: keep the old path, so that the
+                    # next run still sees the change.
+                    ref["pdf_path"] = old_path
+                elif indexed_text_is_stale(cfg.pdf_dir, old_path, ref["pdf_path"]):
+                    # Same transaction as the new path: if this run stops here,
+                    # the next one still finds the record without text.
+                    delete_pdf_pages(conn, rec_number)
+                    stale_count += 1
             upsert_reference(conn, ref)
             ref_count += 1
             if ref.get("pdf_path"):
@@ -594,6 +615,8 @@ def _run_index(config_path, *, full=False, skip_pdfs=False):
         progress.update(task, description=f"Parsed {ref_count} references", completed=ref_count, total=ref_count)
 
     click.secho(f"  ✓ {ref_count:,} references parsed ({len(pdf_refs):,} with PDFs)", fg="green")
+    if stale_count:
+        click.echo(f"  {stale_count:,} records have a changed or ambiguous PDF — reading them again")
 
     # --- Phase 2: Extract PDFs ---
     if not skip_pdfs and pdf_refs:

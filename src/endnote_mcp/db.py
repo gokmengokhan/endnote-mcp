@@ -267,6 +267,11 @@ def insert_pdf_page(conn: sqlite3.Connection, rec_number: int, page_number: int,
     """, (rec_number, page_number, text))
 
 
+def delete_pdf_pages(conn: sqlite3.Connection, rec_number: int) -> None:
+    """Remove one record's PDF text, so that the next extraction replaces it."""
+    conn.execute("DELETE FROM pdf_pages WHERE rec_number = ?", (rec_number,))
+
+
 def clear_all(conn: sqlite3.Connection) -> None:
     """Drop all data for a full re-index."""
     conn.executescript("""

@@ -270,7 +270,7 @@ def get_reference_details(rec_number: int) -> str:
         lines.append(f"  Notes: {ref['notes']}")
     lines.append(f"  Indexed PDF pages: {ref.get('indexed_pdf_pages', 0)}")
     if ref.get("pdf_path"):
-        lines.append(f"  PDF: {ref['pdf_path']}")
+        lines.append(f"  PDF: {ref['pdf_path'].split('/')[-1]}")
     return "\n".join(lines)
 
 
@@ -331,7 +331,7 @@ def read_pdf_section(rec_number: int, start_page: int = 1, end_page: int = 5) ->
 
     pdf_path = find_pdf(cfg.pdf_dir, pdf_filename)
     if pdf_path is None:
-        return f"PDF file not found: {pdf_filename}"
+        return f"PDF file not found: {pdf_filename}. If the file is in EndNote, re-index the library."
 
     # Enforce page limit
     max_pages = cfg.max_pdf_pages
